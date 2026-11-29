@@ -1,0 +1,27 @@
+{
+  "type": "ropes",
+  "title": "Deux cordes et un *briquet*",
+  "intro": "Une énigme classique, mais cette fois tu la joues. Tu as deux cordes et un briquet. Chaque corde brûle en exactement une heure, mais pas régulièrement : la moitié de la corde ne fait pas une demi-heure. Peux-tu mesurer exactement 45 minutes ?",
+  "card": {
+    "eyebrow": "Cordes qui brûlent · 45 minutes",
+    "title": "Vise la *fenêtre.*",
+    "how": [
+      "Touche n’importe quel point d’une corde pour l’allumer, extrémités comprises. Ajoute autant de points que tu veux.",
+      "Lance le chrono : tous les points s’allument en même temps, et tu peux continuer à toucher pendant que ça brûle.",
+      "Une corde qui finit de brûler entre 44:30 et 45:30 ouvre la porte."
+    ]
+  },
+  "payload": {
+    "ropes": 2,
+    "minutesPerRope": 60,
+    "target": 45,
+    "tolerance": 0.5,
+    "secondsPerMinute": 2,
+    "win": "rope"
+  },
+  "hints": [
+    "Tu n’es pas obligé d’allumer une corde par un seul bout.",
+    "Une corde allumée par les deux bouts en même temps brûle en exactement 30 minutes, aussi irrégulière soit-elle."
+  ],
+  "layout": "wide"
+}

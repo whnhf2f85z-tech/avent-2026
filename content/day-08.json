@@ -1,0 +1,52 @@
+{
+  "type": "cipher",
+  "title": "Points et *traits*",
+  "intro": "Un message arrive par radio. Écoute bien : il est en morse.",
+  "payload": {
+    "question": "Écoute le message autant de fois que tu veux, note les points et les traits, décode-les, puis tape la réponse.",
+    "audio": "morse",
+    "morse": "RGQZOcahjbW0V3wcOsjknfRabR460PGSvVBmQSTR44GmS2UWPseij4S6WXMZNcbln/VUbxo70/OAsVBpSCvS4YCnSGUcP8qt8A==",
+    "tool": "morse",
+    "toolAsHint": true
+  },
+  "hints": [
+    {
+      "unlock": "slow",
+      "label": "Lent",
+      "text": "Joue le message à vitesse réduite de moitié."
+    },
+    {
+      "unlock": "tool",
+      "label": "Alphabet morse",
+      "text": "Le tableau complet est maintenant sous le lecteur."
+    },
+    {
+      "unlock": "written",
+      "label": "Écrit",
+      "text": "Les points et les traits apparaissent maintenant sous le lecteur."
+    },
+    {
+      "label": "Le mot réponse",
+      "text": "Le message a quatre mots. Le dernier est la réponse."
+    }
+  ],
+  "answer": {
+    "salt": "c530d2ae50c5511a",
+    "hashes": [],
+    "fuzzy": [
+      {
+        "v": "B3IYOoL8zOA=",
+        "d": 1
+      },
+      {
+        "v": "B3IYMYv8xQ==",
+        "d": 1
+      },
+      {
+        "v": "CHJWN4b+zuCmQjs=",
+        "d": 1
+      }
+    ]
+  },
+  "layout": "medium"
+}

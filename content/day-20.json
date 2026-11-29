@@ -1,0 +1,47 @@
+{
+  "type": "cipher",
+  "title": "*Chère amie* …",
+  "intro": "Un message secret, verrouillé par un mot-clé que personne ne te dira. Mais tu sais comment il commence.",
+  "payload": {
+    "question": "Le message commence par **CHÈRE AMIE**. Trouve le mot-clé, décode le message, puis tape la réponse qu’il te donne.",
+    "ciphertext": "RYECM NQXVM PZPME FUCBB YHTED NBYHI ICMFI IKOFA PIHJO FDRRX ISNMG XTRNY MRICT OCMPI FLEUI GXTED DTRTA LSLDR GIFIE QRRIV NFVFI JCMZB NZTET FZRW",
+    "tool": "vigenere",
+    "toolAsHint": true,
+    "spaced": "RYECM NQXV MPZPM EFUC BBYH TED NBYH IICMF II KOFA PIH JOFDRRXIS NMGXT RNYMR ICTOCM PI FLE U IGXTEDD TR TALS LDRG IFI EQRRI VN FV FIJC MZB NZTETFZRW"
+  },
+  "hints": [
+    {
+      "unlock": "spacing",
+      "text": "Tu peux maintenant voir le code mot par mot : bouton au-dessus du code."
+    },
+    "C’est un chiffre de Vigenère : chaque lettre du mot-clé décale une lettre du message, avec A = 0 (pas de décalage), B = 1 … Z = 25. Aligne le code avec CHEREAMIE et compte de combien chaque lettre a bougé.",
+    {
+      "unlock": "tool",
+      "text": "Voici un décodeur : tape un mot-clé et regarde le message changer."
+    },
+    "Le mot-clé commence par PRA."
+  ],
+  "answer": {
+    "salt": "51b53e772141351d",
+    "hashes": [],
+    "fuzzy": [
+      {
+        "v": "U2FCP8SyhLK+",
+        "d": 1
+      },
+      {
+        "v": "U2FCP8SyhLI=",
+        "d": 1
+      },
+      {
+        "v": "VnJUcdGxk7m5WnsIOw==",
+        "d": 1
+      },
+      {
+        "v": "XnJUcdGxk7m5WnsIOw==",
+        "d": 1
+      }
+    ]
+  },
+  "layout": "medium"
+}

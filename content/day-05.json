@@ -1,0 +1,619 @@
+{
+  "type": "cities",
+  "title": "Le tour du monde en 30 *secondes*",
+  "intro": "Dix villes, une carte vierge, aucun nom. Place une épingle à moins de 500 km de chaque ville, dans le bon pays, avant la fin de ses 30 secondes. Huit sur dix ouvrent la porte.",
+  "card": {
+    "eyebrow": "Carte · dix villes",
+    "title": "Huit sur dix *ouvrent la porte.*",
+    "how": [
+      "Une ville apparaît : tu as 30 secondes pour la placer sur la carte.",
+      "Ton épingle doit être à moins de 500 km et dans le bon pays.",
+      "Huit réussites ouvrent la porte. Trop d’erreurs, et une nouvelle série de villes est tirée."
+    ]
+  },
+  "searchable": true,
+  "payload": {
+    "perRound": 10,
+    "toWin": 8,
+    "radiusKm": 500,
+    "sameCountry": true,
+    "seconds": 30,
+    "cities": [
+      {
+        "name": "Londres",
+        "country": "Royaume-Uni",
+        "lat": 51.507,
+        "lon": -0.128
+      },
+      {
+        "name": "Paris",
+        "country": "France",
+        "lat": 48.857,
+        "lon": 2.352
+      },
+      {
+        "name": "Berlin",
+        "country": "Allemagne",
+        "lat": 52.52,
+        "lon": 13.405
+      },
+      {
+        "name": "Madrid",
+        "country": "Espagne",
+        "lat": 40.417,
+        "lon": -3.704
+      },
+      {
+        "name": "Rome",
+        "country": "Italie",
+        "lat": 41.903,
+        "lon": 12.496
+      },
+      {
+        "name": "Lisbonne",
+        "country": "Portugal",
+        "lat": 38.722,
+        "lon": -9.139
+      },
+      {
+        "name": "Dublin",
+        "country": "Irlande",
+        "lat": 53.35,
+        "lon": -6.26
+      },
+      {
+        "name": "Amsterdam",
+        "country": "Pays-Bas",
+        "lat": 52.37,
+        "lon": 4.895
+      },
+      {
+        "name": "Bruxelles",
+        "country": "Belgique",
+        "lat": 50.85,
+        "lon": 4.352
+      },
+      {
+        "name": "Vienne",
+        "country": "Autriche",
+        "lat": 48.208,
+        "lon": 16.373
+      },
+      {
+        "name": "Prague",
+        "country": "Tchéquie",
+        "lat": 50.075,
+        "lon": 14.438
+      },
+      {
+        "name": "Varsovie",
+        "country": "Pologne",
+        "lat": 52.23,
+        "lon": 21.012
+      },
+      {
+        "name": "Budapest",
+        "country": "Hongrie",
+        "lat": 47.498,
+        "lon": 19.04
+      },
+      {
+        "name": "Athènes",
+        "country": "Grèce",
+        "lat": 37.984,
+        "lon": 23.728
+      },
+      {
+        "name": "Stockholm",
+        "country": "Suède",
+        "lat": 59.329,
+        "lon": 18.069
+      },
+      {
+        "name": "Oslo",
+        "country": "Norvège",
+        "lat": 59.914,
+        "lon": 10.752
+      },
+      {
+        "name": "Copenhague",
+        "country": "Danemark",
+        "lat": 55.676,
+        "lon": 12.568
+      },
+      {
+        "name": "Helsinki",
+        "country": "Finlande",
+        "lat": 60.17,
+        "lon": 24.938
+      },
+      {
+        "name": "Reykjavik",
+        "country": "Islande",
+        "lat": 64.147,
+        "lon": -21.943
+      },
+      {
+        "name": "Berne",
+        "country": "Suisse",
+        "lat": 46.948,
+        "lon": 7.447
+      },
+      {
+        "name": "Moscou",
+        "country": "Russie",
+        "lat": 55.756,
+        "lon": 37.617
+      },
+      {
+        "name": "Kyiv",
+        "country": "Ukraine",
+        "lat": 50.45,
+        "lon": 30.523
+      },
+      {
+        "name": "Istanbul",
+        "country": "Turquie",
+        "lat": 41.008,
+        "lon": 28.978
+      },
+      {
+        "name": "Bucarest",
+        "country": "Roumanie",
+        "lat": 44.427,
+        "lon": 26.103
+      },
+      {
+        "name": "Barcelone",
+        "country": "Espagne",
+        "lat": 41.385,
+        "lon": 2.173
+      },
+      {
+        "name": "Édimbourg",
+        "country": "Royaume-Uni",
+        "lat": 55.953,
+        "lon": -3.188
+      },
+      {
+        "name": "Belgrade",
+        "country": "Serbie",
+        "lat": 44.787,
+        "lon": 20.457
+      },
+      {
+        "name": "New York",
+        "country": "États-Unis",
+        "lat": 40.713,
+        "lon": -74.006
+      },
+      {
+        "name": "Washington",
+        "country": "États-Unis",
+        "lat": 38.907,
+        "lon": -77.037
+      },
+      {
+        "name": "Los Angeles",
+        "country": "États-Unis",
+        "lat": 34.052,
+        "lon": -118.244
+      },
+      {
+        "name": "Chicago",
+        "country": "États-Unis",
+        "lat": 41.878,
+        "lon": -87.63
+      },
+      {
+        "name": "San Francisco",
+        "country": "États-Unis",
+        "lat": 37.775,
+        "lon": -122.419
+      },
+      {
+        "name": "Miami",
+        "country": "États-Unis",
+        "lat": 25.762,
+        "lon": -80.192
+      },
+      {
+        "name": "Toronto",
+        "country": "Canada",
+        "lat": 43.653,
+        "lon": -79.383
+      },
+      {
+        "name": "Ottawa",
+        "country": "Canada",
+        "lat": 45.422,
+        "lon": -75.697
+      },
+      {
+        "name": "Vancouver",
+        "country": "Canada",
+        "lat": 49.283,
+        "lon": -123.121
+      },
+      {
+        "name": "Montréal",
+        "country": "Canada",
+        "lat": 45.502,
+        "lon": -73.567
+      },
+      {
+        "name": "Mexico",
+        "country": "Mexique",
+        "lat": 19.433,
+        "lon": -99.133
+      },
+      {
+        "name": "La Havane",
+        "country": "Cuba",
+        "lat": 23.114,
+        "lon": -82.366
+      },
+      {
+        "name": "Bogota",
+        "country": "Colombie",
+        "lat": 4.711,
+        "lon": -74.072
+      },
+      {
+        "name": "Lima",
+        "country": "Pérou",
+        "lat": -12.046,
+        "lon": -77.043
+      },
+      {
+        "name": "Santiago",
+        "country": "Chili",
+        "lat": -33.449,
+        "lon": -70.669
+      },
+      {
+        "name": "Buenos Aires",
+        "country": "Argentine",
+        "lat": -34.604,
+        "lon": -58.382
+      },
+      {
+        "name": "Rio de Janeiro",
+        "country": "Brésil",
+        "lat": -22.907,
+        "lon": -43.173
+      },
+      {
+        "name": "São Paulo",
+        "country": "Brésil",
+        "lat": -23.551,
+        "lon": -46.633
+      },
+      {
+        "name": "Brasilia",
+        "country": "Brésil",
+        "lat": -15.794,
+        "lon": -47.882
+      },
+      {
+        "name": "Caracas",
+        "country": "Venezuela",
+        "lat": 10.481,
+        "lon": -66.904
+      },
+      {
+        "name": "Quito",
+        "country": "Équateur",
+        "lat": -0.181,
+        "lon": -78.468
+      },
+      {
+        "name": "Montevideo",
+        "country": "Uruguay",
+        "lat": -34.901,
+        "lon": -56.164
+      },
+      {
+        "name": "La Paz",
+        "country": "Bolivie",
+        "lat": -16.49,
+        "lon": -68.119
+      },
+      {
+        "name": "Panama",
+        "country": "Panama",
+        "lat": 8.983,
+        "lon": -79.517
+      },
+      {
+        "name": "Le Caire",
+        "country": "Égypte",
+        "lat": 30.044,
+        "lon": 31.236
+      },
+      {
+        "name": "Nairobi",
+        "country": "Kenya",
+        "lat": -1.292,
+        "lon": 36.822
+      },
+      {
+        "name": "Lagos",
+        "country": "Nigeria",
+        "lat": 6.524,
+        "lon": 3.379
+      },
+      {
+        "name": "Johannesburg",
+        "country": "Afrique du Sud",
+        "lat": -26.204,
+        "lon": 28.047
+      },
+      {
+        "name": "Le Cap",
+        "country": "Afrique du Sud",
+        "lat": -33.925,
+        "lon": 18.424
+      },
+      {
+        "name": "Casablanca",
+        "country": "Maroc",
+        "lat": 33.573,
+        "lon": -7.59
+      },
+      {
+        "name": "Marrakech",
+        "country": "Maroc",
+        "lat": 31.629,
+        "lon": -7.981
+      },
+      {
+        "name": "Addis-Abeba",
+        "country": "Éthiopie",
+        "lat": 9.005,
+        "lon": 38.763
+      },
+      {
+        "name": "Dakar",
+        "country": "Sénégal",
+        "lat": 14.716,
+        "lon": -17.467
+      },
+      {
+        "name": "Accra",
+        "country": "Ghana",
+        "lat": 5.604,
+        "lon": -0.187
+      },
+      {
+        "name": "Kinshasa",
+        "country": "RD Congo",
+        "lat": -4.441,
+        "lon": 15.266
+      },
+      {
+        "name": "Luanda",
+        "country": "Angola",
+        "lat": -8.839,
+        "lon": 13.289
+      },
+      {
+        "name": "Tunis",
+        "country": "Tunisie",
+        "lat": 36.806,
+        "lon": 10.182
+      },
+      {
+        "name": "Alger",
+        "country": "Algérie",
+        "lat": 36.754,
+        "lon": 3.059
+      },
+      {
+        "name": "Dar es Salam",
+        "country": "Tanzanie",
+        "lat": -6.792,
+        "lon": 39.208
+      },
+      {
+        "name": "Antananarivo",
+        "country": "Madagascar",
+        "lat": -18.879,
+        "lon": 47.508
+      },
+      {
+        "name": "Tokyo",
+        "country": "Japon",
+        "lat": 35.676,
+        "lon": 139.65
+      },
+      {
+        "name": "Pékin",
+        "country": "Chine",
+        "lat": 39.904,
+        "lon": 116.407
+      },
+      {
+        "name": "Shanghai",
+        "country": "Chine",
+        "lat": 31.23,
+        "lon": 121.474
+      },
+      {
+        "name": "Hong Kong",
+        "country": "Chine",
+        "lat": 22.32,
+        "lon": 114.169
+      },
+      {
+        "name": "Séoul",
+        "country": "Corée du Sud",
+        "lat": 37.567,
+        "lon": 126.978
+      },
+      {
+        "name": "Bangkok",
+        "country": "Thaïlande",
+        "lat": 13.756,
+        "lon": 100.502
+      },
+      {
+        "name": "Singapour",
+        "country": "Singapour",
+        "lat": 1.352,
+        "lon": 103.82
+      },
+      {
+        "name": "Jakarta",
+        "country": "Indonésie",
+        "lat": -6.208,
+        "lon": 106.846
+      },
+      {
+        "name": "Manila",
+        "country": "Philippines",
+        "lat": 14.6,
+        "lon": 120.984
+      },
+      {
+        "name": "Hanoï",
+        "country": "Viêt Nam",
+        "lat": 21.028,
+        "lon": 105.834
+      },
+      {
+        "name": "Kuala Lumpur",
+        "country": "Malaisie",
+        "lat": 3.139,
+        "lon": 101.687
+      },
+      {
+        "name": "New Delhi",
+        "country": "Inde",
+        "lat": 28.614,
+        "lon": 77.209
+      },
+      {
+        "name": "Bombay",
+        "country": "Inde",
+        "lat": 19.076,
+        "lon": 72.878
+      },
+      {
+        "name": "Katmandou",
+        "country": "Népal",
+        "lat": 27.717,
+        "lon": 85.324
+      },
+      {
+        "name": "Dhaka",
+        "country": "Bangladesh",
+        "lat": 23.811,
+        "lon": 90.413
+      },
+      {
+        "name": "Karachi",
+        "country": "Pakistan",
+        "lat": 24.861,
+        "lon": 67.01
+      },
+      {
+        "name": "Téhéran",
+        "country": "Iran",
+        "lat": 35.689,
+        "lon": 51.389
+      },
+      {
+        "name": "Riyad",
+        "country": "Arabie saoudite",
+        "lat": 24.713,
+        "lon": 46.675
+      },
+      {
+        "name": "Dubaï",
+        "country": "Émirats arabes unis",
+        "lat": 25.205,
+        "lon": 55.271
+      },
+      {
+        "name": "Beyrouth",
+        "country": "Liban",
+        "lat": 33.894,
+        "lon": 35.502
+      },
+      {
+        "name": "Oulan-Bator",
+        "country": "Mongolie",
+        "lat": 47.886,
+        "lon": 106.906
+      },
+      {
+        "name": "Taipei",
+        "country": "Taïwan",
+        "lat": 25.033,
+        "lon": 121.565
+      },
+      {
+        "name": "Tachkent",
+        "country": "Ouzbékistan",
+        "lat": 41.299,
+        "lon": 69.24
+      },
+      {
+        "name": "Colombo",
+        "country": "Sri Lanka",
+        "lat": 6.927,
+        "lon": 79.861
+      },
+      {
+        "name": "Sydney",
+        "country": "Australie",
+        "lat": -33.869,
+        "lon": 151.209
+      },
+      {
+        "name": "Melbourne",
+        "country": "Australie",
+        "lat": -37.814,
+        "lon": 144.963
+      },
+      {
+        "name": "Canberra",
+        "country": "Australie",
+        "lat": -35.281,
+        "lon": 149.13
+      },
+      {
+        "name": "Perth",
+        "country": "Australie",
+        "lat": -31.951,
+        "lon": 115.861
+      },
+      {
+        "name": "Auckland",
+        "country": "Nouvelle-Zélande",
+        "lat": -36.848,
+        "lon": 174.763
+      },
+      {
+        "name": "Wellington",
+        "country": "Nouvelle-Zélande",
+        "lat": -41.287,
+        "lon": 174.776
+      },
+      {
+        "name": "Honolulu",
+        "country": "États-Unis",
+        "lat": 21.307,
+        "lon": -157.858
+      }
+    ]
+  },
+  "hints": [
+    "Zoome un peu avant de placer l’épingle : les frontières comptent autant que la distance.",
+    {
+      "unlock": "country"
+    }
+  ],
+  "doneTitle": "Globe-trotter *hors pair.*"
+}

@@ -1,0 +1,148 @@
+{
+  "type": "exports",
+  "title": "Fabriqué *ailleurs*",
+  "intro": "Chaque pays a sa liste de courses qu’il vend au reste du monde. En voici une. Sauras-tu dire à qui elle appartient ?",
+  "payload": {
+    "year": 2023,
+    "source": "UN Comtrade via TrendEconomy, 2023",
+    "sectors": {
+      "precious": {
+        "label": "Métaux précieux",
+        "color": "#C4A465"
+      },
+      "textiles": {
+        "label": "Coton et vêtements",
+        "color": "#7A2232"
+      },
+      "metals": {
+        "label": "Cuivre",
+        "color": "#A86B48"
+      },
+      "fuels": {
+        "label": "Énergie",
+        "color": "#4A3B2E"
+      },
+      "food": {
+        "label": "Alimentation et agriculture",
+        "color": "#3A5E48"
+      },
+      "machines": {
+        "label": "Véhicules et machines",
+        "color": "#44546A"
+      },
+      "other": {
+        "label": "Tout le reste",
+        "color": "#DDD4C4"
+      }
+    },
+    "products": [
+      {
+        "name": "Or",
+        "sector": "precious",
+        "usd": 8150000000
+      },
+      {
+        "name": "Autres métaux précieux",
+        "sector": "precious",
+        "usd": 190000000
+      },
+      {
+        "name": "Fil de coton",
+        "sector": "textiles",
+        "usd": 1430000000
+      },
+      {
+        "name": "Vêtements en maille",
+        "sector": "textiles",
+        "usd": 693000000
+      },
+      {
+        "name": "T-shirts",
+        "sector": "textiles",
+        "usd": 407000000
+      },
+      {
+        "name": "Autres produits en coton",
+        "sector": "textiles",
+        "usd": 250000000
+      },
+      {
+        "name": "Cuivre raffiné",
+        "sector": "metals",
+        "usd": 543000000
+      },
+      {
+        "name": "Fil de cuivre",
+        "sector": "metals",
+        "usd": 369000000
+      },
+      {
+        "name": "Autres produits en cuivre",
+        "sector": "metals",
+        "usd": 368000000
+      },
+      {
+        "name": "Gaz naturel",
+        "sector": "fuels",
+        "usd": 533000000
+      },
+      {
+        "name": "Autres combustibles",
+        "sector": "fuels",
+        "usd": 435000000
+      },
+      {
+        "name": "Fruits et noix",
+        "sector": "food",
+        "usd": 594000000
+      },
+      {
+        "name": "Farine de blé",
+        "sector": "food",
+        "usd": 455000000
+      },
+      {
+        "name": "Haricots et pois secs",
+        "sector": "food",
+        "usd": 355000000
+      },
+      {
+        "name": "Légumes frais",
+        "sector": "food",
+        "usd": 253000000
+      },
+      {
+        "name": "Machines",
+        "sector": "machines",
+        "usd": 505000000
+      },
+      {
+        "name": "Carrosseries",
+        "sector": "machines",
+        "usd": 342000000
+      },
+      {
+        "name": "Autres véhicules et pièces",
+        "sector": "machines",
+        "usd": 200000000
+      },
+      {
+        "name": "Tout le reste",
+        "sector": "other",
+        "usd": 4945000000,
+        "note": "Beaucoup de petits produits de secteurs très différents."
+      }
+    ],
+    "doneLine": "De l’or, du coton et des fruits : une liste de courses de la route de la soie."
+  },
+  "hints": [
+    "Il faisait partie de l’Union soviétique jusqu’en 1991.",
+    "C’est l’un des deux seuls pays « doublement enclavés » au monde."
+  ],
+  "doneTitle": "Trouvé, *sur la route de la soie.*",
+  "layout": "wide",
+  "answer": {
+    "salt": "8e61d24491a8d3a5",
+    "country": "ahk="
+  }
+}

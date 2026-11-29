@@ -1,0 +1,616 @@
+{
+  "type": "logos",
+  "title": "Spotting d’*avions*",
+  "intro": "Dix compagnies aériennes, et tu ne vois qu’un bout de chaque logo. Tape le nom de la compagnie : 8 bonnes réponses ouvrent la porte.",
+  "card": {
+    "eyebrow": "Devine le logo · dix compagnies",
+    "title": "Nomme la *compagnie.*",
+    "how": [
+      "Chaque logo n’est montré qu’en partie. Tape le nom de la compagnie.",
+      "Les petites fautes de frappe passent. Chaque logo a un indice si besoin.",
+      "Huit sur dix ouvrent la porte. Trop d’erreurs, et une nouvelle série est tirée."
+    ]
+  },
+  "searchable": true,
+  "payload": {
+    "perRound": 10,
+    "toWin": 8,
+    "items": [
+      {
+        "id": "01",
+        "image": "logo-01.jpg",
+        "full": "logo-01-full.jpg",
+        "hint": "Son pays est célèbre pour les bretzels, les saucisses et l’Oktoberfest."
+      },
+      {
+        "id": "02",
+        "image": "logo-02.jpg",
+        "full": "logo-02-full.jpg",
+        "hint": "Pense tulipes, moulins et stroopwafels."
+      },
+      {
+        "id": "03",
+        "image": "logo-03.jpg",
+        "full": "logo-03-full.jpg",
+        "hint": "Fish and chips, thé de l’après-midi et famille royale."
+      },
+      {
+        "id": "04",
+        "image": "logo-04.jpg",
+        "full": "logo-04-full.jpg",
+        "hint": "Paella, tapas et flamenco."
+      },
+      {
+        "id": "05",
+        "image": "logo-05.jpg",
+        "full": "logo-05-full.jpg",
+        "hint": "Guinness, collines vertes et Saint-Patrick."
+      },
+      {
+        "id": "06",
+        "image": "logo-06.jpg",
+        "full": "logo-06-full.jpg",
+        "hint": "La compagnie low-cost la plus connue d’Europe, du pays de la Guinness."
+      },
+      {
+        "id": "07",
+        "image": "logo-07.jpg",
+        "full": "logo-07-full.jpg",
+        "hint": "Gaufres, pralines en chocolat et moules-frites."
+      },
+      {
+        "id": "08",
+        "image": "logo-08.jpg",
+        "full": "logo-08-full.jpg",
+        "hint": "Fondue, raclette et trains très ponctuels."
+      },
+      {
+        "id": "09",
+        "image": "logo-09.jpg",
+        "full": "logo-09-full.jpg",
+        "hint": "Kebabs, baklava et une ville sur deux continents."
+      },
+      {
+        "id": "10",
+        "image": "logo-10.jpg",
+        "full": "logo-10-full.jpg",
+        "hint": "Poutine, sirop d’érable et élans."
+      },
+      {
+        "id": "11",
+        "image": "logo-11.jpg",
+        "full": "logo-11-full.jpg",
+        "hint": "Un géant américain basé à Atlanta, la ville de Coca-Cola."
+      },
+      {
+        "id": "12",
+        "image": "logo-12.jpg",
+        "full": "logo-12-full.jpg",
+        "hint": "Un géant américain basé à Chicago, la ville de la deep-dish pizza."
+      },
+      {
+        "id": "13",
+        "image": "logo-13.jpg",
+        "full": "logo-13-full.jpg",
+        "hint": "Un géant américain basé au Texas : pense barbecue et bottes de cow-boy."
+      },
+      {
+        "id": "14",
+        "image": "logo-14.jpg",
+        "full": "logo-14-full.jpg",
+        "hint": "Une low-cost texane, célèbre pour ses bagages en soute gratuits."
+      },
+      {
+        "id": "15",
+        "image": "logo-15.jpg",
+        "full": "logo-15-full.jpg",
+        "hint": "Poke bowls, colliers de fleurs et surf."
+      },
+      {
+        "id": "16",
+        "image": "logo-16.jpg",
+        "full": "logo-16-full.jpg",
+        "hint": "Tacos, mole et mariachis."
+      },
+      {
+        "id": "17",
+        "image": "logo-17.jpg",
+        "full": "logo-17-full.jpg",
+        "hint": "Née de compagnies du Chili et du Brésil : les empanadas rencontrent la feijoada."
+      },
+      {
+        "id": "18",
+        "image": "logo-18.jpg",
+        "full": "logo-18-full.jpg",
+        "hint": "Vegemite, kangourous et l’Opéra de Sydney."
+      },
+      {
+        "id": "19",
+        "image": "logo-19.jpg",
+        "full": "logo-19-full.jpg",
+        "hint": "La pavlova (ils disent qu’elle est à eux), les kiwis et les hobbits."
+      },
+      {
+        "id": "20",
+        "image": "logo-20.jpg",
+        "full": "logo-20-full.jpg",
+        "hint": "Le machboos, et une Coupe du monde de football dans le désert."
+      },
+      {
+        "id": "21",
+        "image": "logo-21.jpg",
+        "full": "logo-21-full.jpg",
+        "hint": "Mansaf, Pétra et flotter dans la mer Morte."
+      },
+      {
+        "id": "22",
+        "image": "logo-22.jpg",
+        "full": "logo-22-full.jpg",
+        "hint": "Un petit royaume insulaire du Golfe, avec un Grand Prix de F1 de nuit."
+      },
+      {
+        "id": "23",
+        "image": "logo-23.jpg",
+        "full": "logo-23-full.jpg",
+        "hint": "Crabe au piment, hawker centres et Marina Bay Sands."
+      },
+      {
+        "id": "24",
+        "image": "logo-24.jpg",
+        "full": "logo-24-full.jpg",
+        "hint": "Dim sum et une forêt de gratte-ciel autour de Victoria Harbour."
+      },
+      {
+        "id": "25",
+        "image": "logo-25.jpg",
+        "full": "logo-25-full.jpg",
+        "hint": "Canard laqué et la Grande Muraille."
+      },
+      {
+        "id": "26",
+        "image": "logo-26.jpg",
+        "full": "logo-26-full.jpg",
+        "hint": "Kimchi, bibimbap et K-pop."
+      },
+      {
+        "id": "27",
+        "image": "logo-27.jpg",
+        "full": "logo-27-full.jpg",
+        "hint": "Pad thaï, curry vert et tuk-tuks."
+      },
+      {
+        "id": "28",
+        "image": "logo-28.jpg",
+        "full": "logo-28-full.jpg",
+        "hint": "Nasi lemak et les tours jumelles Petronas."
+      },
+      {
+        "id": "29",
+        "image": "logo-29.jpg",
+        "full": "logo-29-full.jpg",
+        "hint": "Pho, banh mi et la baie d’Along."
+      },
+      {
+        "id": "30",
+        "image": "logo-30.jpg",
+        "full": "logo-30-full.jpg",
+        "hint": "Braai, biltong et la montagne de la Table."
+      }
+    ]
+  },
+  "hints": [],
+  "doneTitle": "Autorisé à *l’atterrissage.*",
+  "answer": {
+    "salt": "a3652df4b6a1f085",
+    "items": {
+      "10": {
+        "hashes": [],
+        "fuzzy": [
+          {
+            "v": "B3wBcdKnybX5SQ==",
+            "d": 1
+          }
+        ]
+      },
+      "11": {
+        "hashes": [
+          "47119f5d5f21734e3d9c8fae56bf8853d524d37c7bc08484c16ac57085cbb04f"
+        ],
+        "fuzzy": [
+          {
+            "v": "AnAfJdDmxr3vCDAEc8/y",
+            "d": 1
+          },
+          {
+            "v": "AnAfJdDmxr3vRDUDeNk=",
+            "d": 1
+          }
+        ]
+      },
+      "12": {
+        "hashes": [],
+        "fuzzy": [
+          {
+            "v": "E3saJdSi",
+            "d": 1
+          },
+          {
+            "v": "E3saJdSih7X0WjAEc8/y",
+            "d": 1
+          }
+        ]
+      },
+      "13": {
+        "hashes": [
+          "c505778514b04e3650698e25d3c186633793dc4e54c6179f44453d638a243b84"
+        ],
+        "fuzzy": [
+          {
+            "v": "B3gWI9ilxrq9STUfccPviL4=",
+            "d": 1
+          },
+          {
+            "v": "B3gWI9ilxro=",
+            "d": 1
+          }
+        ]
+      },
+      "14": {
+        "hashes": [],
+        "fuzzy": [
+          {
+            "v": "FXoGJdmxwqfp",
+            "d": 1
+          },
+          {
+            "v": "FXoGJdmxwqfpCD0Eb8bog6hU",
+            "d": 1
+          }
+        ]
+      },
+      "15": {
+        "hashes": [],
+        "fuzzy": [
+          {
+            "v": "DnQEMNivxrq9STUfccPviL4=",
+            "d": 1
+          },
+          {
+            "v": "DnQEMNivxro=",
+            "d": 1
+          },
+          {
+            "v": "DnQEMNivxrq9STUf",
+            "d": 1
+          }
+        ]
+      },
+      "16": {
+        "hashes": [],
+        "fuzzy": [
+          {
+            "v": "B3ABPtyj373+Rw==",
+            "d": 1
+          },
+          {
+            "v": "B3ABPpGrwqz0SzM=",
+            "d": 1
+          }
+        ]
+      },
+      "17": {
+        "hashes": [
+          "8e506cabf4552ed707d57b78ca184eac21a6a07740d46600d0c338bd6b561175"
+        ],
+        "fuzzy": [
+          {
+            "v": "CnQHMNzmxr3vRDUDeNk=",
+            "d": 1
+          }
+        ]
+      },
+      "18": {
+        "hashes": [],
+        "fuzzy": [
+          {
+            "v": "F3QdJdC1",
+            "d": 1
+          }
+        ]
+      },
+      "19": {
+        "hashes": [
+          "fc6794f995eda6851948263cd790f80501312ab5ff34fee7d237a8556272ea6c"
+        ],
+        "fuzzy": [
+          {
+            "v": "B3wBcd+j0PTnTT0BfMTl",
+            "d": 1
+          }
+        ]
+      },
+      "20": {
+        "hashes": [
+          "c0dab8329e4c6ef8abd54fb0e764bea9d93923eaf866ded4be6bb3e703e21b5d"
+        ],
+        "fuzzy": [
+          {
+            "v": "F3QHMMPmxr3vXz0Ubg==",
+            "d": 1
+          }
+        ]
+      },
+      "21": {
+        "hashes": [],
+        "fuzzy": [
+          {
+            "v": "FHoKMN3mzbvvTD0DdMvv",
+            "d": 1
+          }
+        ]
+      },
+      "22": {
+        "hashes": [],
+        "fuzzy": [
+          {
+            "v": "AWAfN5GnzqY=",
+            "d": 1
+          }
+        ]
+      },
+      "23": {
+        "hashes": [
+          "2f9cdd2f991615e0cb613fef382ba43275218f7045aa134e4e211a5534198ad8"
+        ],
+        "fuzzy": [
+          {
+            "v": "FXwdNtC2yKb4CD0Eb8bog6hX",
+            "d": 1
+          },
+          {
+            "v": "FXwdNtC2yKb4",
+            "d": 1
+          }
+        ]
+      },
+      "24": {
+        "hashes": [],
+        "fuzzy": [
+          {
+            "v": "BXQHOdC/h6T8SzULdMk=",
+            "d": 1
+          },
+          {
+            "v": "BXQHOdC/",
+            "d": 1
+          }
+        ]
+      },
+      "25": {
+        "hashes": [],
+        "fuzzy": [
+          {
+            "v": "B3wBcdKuzrr8",
+            "d": 1
+          }
+        ]
+      },
+      "26": {
+        "hashes": [],
+        "fuzzy": [
+          {
+            "v": "DXoBNNCoh7X0Wg==",
+            "d": 1
+          },
+          {
+            "v": "DXoBNNCoh7X0WjAEc8/y",
+            "d": 1
+          }
+        ]
+      },
+      "27": {
+        "hashes": [
+          "ad70da6626f363ead4d4d5ef299bf9c25b0f1f07fe41beba81f42b8749d66963"
+        ],
+        "fuzzy": [
+          {
+            "v": "En0SOJGnzqbqSSUe",
+            "d": 1
+          },
+          {
+            "v": "En0SOJGnzqbqSSUePcPvmahWbFQ0zeuM6gQ=",
+            "d": 1
+          },
+          {
+            "v": "En0SOJGnzqbxQTIIbg==",
+            "d": 1
+          }
+        ]
+      },
+      "28": {
+        "hashes": [
+          "16e772d5ed687c5aaf07d4f2615b0b2d0606286812d60c436c3e2c62786bcfce"
+        ],
+        "fuzzy": [
+          {
+            "v": "C3QfMMi1zrW9STUfccPviL4=",
+            "d": 1
+          },
+          {
+            "v": "C3QfMMi1zrXzCD0Eb8bog6hX",
+            "d": 1
+          }
+        ]
+      },
+      "29": {
+        "hashes": [],
+        "fuzzy": [
+          {
+            "v": "EHwWJd+nyvT8QS4BdMTkng==",
+            "d": 1
+          }
+        ]
+      },
+      "30": {
+        "hashes": [
+          "49d7ce0e99925cbf6f986bd247fda699b659ab37f24d511413e147c26630c298"
+        ],
+        "fuzzy": [
+          {
+            "v": "FXoGJdnmxrLvQT8Mc4rghL9SZEwz",
+            "d": 1
+          }
+        ]
+      },
+      "01": {
+        "hashes": [],
+        "fuzzy": [
+          {
+            "v": "CmAVJdmnyaf8",
+            "d": 1
+          }
+        ]
+      },
+      "02": {
+        "hashes": [
+          "a252b4c3ced69c15ee76b505051ba027233fbb471de1c31239ed00ee3866acc6"
+        ],
+        "fuzzy": [
+          {
+            "v": "DXkeccOp3rXxCDgYacnpzaxPdVkpyuGR",
+            "d": 1
+          },
+          {
+            "v": "FHoKMN3mw6HpSzRNfMPzgaRIYkY=",
+            "d": 1
+          }
+        ]
+      },
+      "03": {
+        "hashes": [
+          "32cacf55d15e8864d87375e045eea37ed552e281d22c0489b37d88d264190f4e"
+        ],
+        "fuzzy": [
+          {
+            "v": "BGcaJdi1z/T8QS4afNPy",
+            "d": 1
+          }
+        ]
+      },
+      "04": {
+        "hashes": [],
+        "fuzzy": [
+          {
+            "v": "D3cWI9in",
+            "d": 1
+          },
+          {
+            "v": "D3cWI9inh7X0WjAEc8/y",
+            "d": 1
+          }
+        ]
+      },
+      "05": {
+        "hashes": [],
+        "fuzzy": [
+          {
+            "v": "B3ABcd2vybPoWw==",
+            "d": 1
+          }
+        ]
+      },
+      "06": {
+        "hashes": [],
+        "fuzzy": [
+          {
+            "v": "FGwSP9Cv1Q==",
+            "d": 1
+          }
+        ]
+      },
+      "07": {
+        "hashes": [],
+        "fuzzy": [
+          {
+            "v": "BGcGIsKjy6e9STUfccPviL4=",
+            "d": 1
+          },
+          {
+            "v": "BGcGIsKjy6c=",
+            "d": 1
+          }
+        ]
+      },
+      "08": {
+        "hashes": [
+          "093eef3a0dd47522db2181e8bbb5e675c6bbc1c36aa5db6c0363554d49f7b93a"
+        ],
+        "fuzzy": [
+          {
+            "v": "FWIaIsLmzrrpTS4DfN7ogqNHYRUhzfbC5wF3Sy4=",
+            "d": 1
+          },
+          {
+            "v": "FWIaIsLmxr3v",
+            "d": 1
+          },
+          {
+            "v": "FWIaIsLmxr3vRDUDeNk=",
+            "d": 1
+          },
+          {
+            "v": "FWIaIsLmzrrpTS4DfN7ogqNHYRUhzfaO4gZ8XQ==",
+            "d": 1
+          }
+        ]
+      },
+      "09": {
+        "hashes": [
+          "5e9570bee33847532998d2598ff8015f975dccc90f834c1d9f0e047d4f943987"
+        ],
+        "fuzzy": [
+          {
+            "v": "EmABOti1z/T8QS4BdMTkng==",
+            "d": 1
+          },
+          {
+            "v": "EmABOti1zw==",
+            "d": 1
+          }
+        ]
+      }
+    },
+    "names": {
+      "10": "J3wBcfKnybX5SQ==",
+      "11": "InAfJdA=",
+      "12": "M3saJdSi",
+      "13": "J3gWI9ilxrq9aTUfccPviOU=",
+      "14": "NXoGJdmxwqfp",
+      "15": "LnQEMNivxrq9aTUfccPviOU=",
+      "16": "J3ABPtwFDqz0SzM=",
+      "17": "KlQnEPw=",
+      "18": "N3QdJdC1",
+      "19": "J3wBcf+j0PTHTT0BfMTl",
+      "20": "N3QHMMPm5r3vXz0Ubg==",
+      "21": "NHoKMN3m7bvvTD0DdMvv",
+      "22": "IWAfN5GHzqY=",
+      "23": "NXwdNtC2yKb4CB0Eb8bog/NW",
+      "24": "JXQHOdC/h4T8SzULdMk=",
+      "25": "J3wBcfKuzrr8",
+      "26": "LXoBNNCoh5X0Wg==",
+      "27": "Mn0SOJGHzqbqSSUe",
+      "28": "K3QfMMi1zrW9aTUfccPviOU=",
+      "29": "MHwWJd+nyvTcQS4BdMTkng==",
+      "30": "NXoGJdnm5rLvQT8Mc4rAhORSYhgy",
+      "01": "KmAVJdmnyaf8",
+      "02": "LVk+",
+      "03": "JGcaJdi1z/TcQS4afNPy",
+      "04": "L3cWI9in",
+      "05": "J3ABcf2vybPoWw==",
+      "06": "NGwSP9Cv1Q==",
+      "07": "JGcGIsKjy6e9aTUfccPviOU=",
+      "08": "NWIaIsI=",
+      "09": "MmABOti1z/TcQS4BdMTkng=="
+    }
+  }
+}

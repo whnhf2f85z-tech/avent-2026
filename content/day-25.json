@@ -1,0 +1,139 @@
+{
+  "type": "workshop",
+  "title": "L’atelier du *chocolatier*",
+  "intro": "Veille de Noël. La commande de Noël est enfermée dans le coffre de Maître Mélengeon, et le code est caché dans l’atelier.",
+  "hero": "wall-safe.jpg",
+  "difficultyNote": "environ 30–40 min",
+  "rules": {
+    "today": "Ouvre le coffre aujourd’hui pour gagner ces points. Un indice coûte {price}. Ta progression est enregistrée au fur et à mesure.",
+    "solved": "Ouvert le jour même{hints}. Les parties suivantes sont pour le plaisir."
+  },
+  "layout": "wide",
+  "doneTitle": "Le coffre est *ouvert.*",
+  "payload": {
+    "walls": {
+      "counter": "wall-counter.jpg",
+      "back": "wall-back.jpg",
+      "safe": "wall-safe.jpg",
+      "safeOpen": "wall-safe-open.jpg"
+    },
+    "photo": "photo.jpg",
+    "message": "Maître Mélengeon voulait que je te dise qu’il est très fier de toi. Vingt-cinq portes, quelques centaines d’indices, et un maître très soupçonneux. Savoure ta victoire bien méritée.",
+    "messagePhoto": null,
+    "note": "Parti fêter Noël. Comme toujours, j’ai caché le code du coffre dans l’atelier : un chiffre de chaque couleur. Ne mange pas les pralines.",
+    "noteClue": "Un chiffre de chaque couleur, dans l’atelier.",
+    "recipe": {
+      "title": "Truffes de Noël épicées",
+      "items": [
+        [
+          "grué de cacao",
+          "12 g"
+        ],
+        [
+          "noisettes",
+          "40 g"
+        ],
+        [
+          "cannelle",
+          "3 g"
+        ],
+        [
+          "vanille",
+          "1 g"
+        ],
+        [
+          "anis étoilé",
+          "2 g"
+        ]
+      ],
+      "margin": "Tiroir : les trois épices, de la plus légère à la plus lourde."
+    },
+    "chalkboard": "Spécialités du jour : chocolat chaud, pain d’épices, étoiles à la cannelle.",
+    "chess": {
+      "fen": "r1b3k1/1p3p1p/p1n5/8/6Q1/8/PB3PPP/5RK1 w - - 0 1",
+      "text": "La rangée de la case où la pièce fait mat donne le chiffre vert."
+    },
+    "tray": {
+      "rows": [
+        [
+          5
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          4
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          5
+        ]
+      ],
+      "cols": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          7
+        ]
+      ]
+    },
+    "hints": {
+      "drawer": [
+        "La note dans la marge dit quels ingrédients comptent, et dans quel ordre.",
+        "Seuls trois sont des épices : vanille, anis étoilé et cannelle. Classe-les par poids."
+      ],
+      "chalk": [
+        "La lampe révèle une encre invisible à la lumière normale.",
+        "Essaie-la sur l’ardoise."
+      ],
+      "chess": [
+        "Regarde la grande diagonale de ton fou en b2.",
+        "La dame peut aller en g7, et le fou l’y protège."
+      ],
+      "photo": [
+        "Finish the top row first, then leave it alone.",
+        "Then the left column; the last four tiles go round in a circle."
+      ],
+      "vault": [
+        "Chaque chiffre va sur la molette de sa couleur. Ton carnet les liste déjà dans l’ordre des molettes."
+      ]
+    },
+    "host": {
+      "image": "img/cal/bestie.jpg",
+      "name": "Maître Mélengeon",
+      "line": "Maître chocolatier · Zurich",
+      "alt": "Maître Mélengeon, dans sa veste de chef blanche, à son comptoir en marbre"
+    }
+  },
+  "hints": [],
+  "answer": {
+    "salt": "623dde4056f744c7",
+    "code": "BiFOMw==",
+    "drawer": "R3UYaYurlPyrRjIYKoK5hq9KZ114mQ=="
+  }
+}

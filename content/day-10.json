@@ -1,0 +1,59 @@
+{
+  "type": "ordering",
+  "title": "Toujours plus *haut*",
+  "intro": "Onze sommets du monde entier, du toit du monde à un volcan d’Auvergne. Range-les du plus haut au plus bas.",
+  "card": {
+    "eyebrow": "Classement · onze sommets",
+    "title": "Le plus haut en haut, *le plus bas en bas.*",
+    "how": [
+      "Fais glisser chaque sommet par sa poignée, ou déplace-le avec les flèches.",
+      "Vérifier te dit combien sont à la bonne place, pas lesquels.",
+      "Les onze dans l’ordre ouvrent la porte."
+    ]
+  },
+  "searchable": true,
+  "payload": {
+    "prompt": "Range-les : le plus haut en haut, le plus bas en bas.",
+    "labels": {
+      "first": "Le plus haut",
+      "last": "Le plus bas"
+    },
+    "feedback": "count",
+    "items": [
+      "Mont Blanc",
+      "Kilimandjaro",
+      "Puy de Dôme",
+      "K2",
+      "Cervin",
+      "Denali",
+      "Everest",
+      "Mont Tomanivi",
+      "Elbrouz",
+      "Annapurna",
+      "Pointe Dufour"
+    ]
+  },
+  "hints": [
+    "Les pays : Everest (Népal et Chine), K2 (Pakistan et Chine), Annapurna (Népal), Denali (États-Unis, Alaska), Kilimandjaro (Tanzanie), Elbrouz (Russie), Mont Blanc (France et Italie), Pointe Dufour et Cervin (Suisse et Italie), Puy de Dôme (France), Mont Tomanivi (Fidji).",
+    "Les trois premiers dépassent 8 000 m, tous en Asie. Le Denali devance de peu le Kilimandjaro.",
+    "En Europe, l’Elbrouz bat le Mont Blanc, puis viennent la Pointe Dufour et le Cervin. Le Puy de Dôme dépasse de peu le plus haut sommet des Fidji."
+  ],
+  "doneTitle": "Au sommet, *bravo.*",
+  "layout": "medium",
+  "answer": {
+    "salt": "48023baa55106499",
+    "parts": [
+      "f6dbb324f6b8bf99fc2970e52a40bf7561884142ebc30fda5e8cd152b798eea5",
+      "65a8ab805d0e619ce92072d28fbf2312b646a5ac2baa53fa4f8cc9ad9bf03eb0",
+      "0a6c31e01a67c84e47e7acb2bf2d354f82cbc29ca4b4bfeacc06b0e5ef9b8471",
+      "aed8e61b56ce5d6b54e08ef7da2dc9a997c87ff175f9e09cb0d74109561333c4",
+      "42dcad97f4e426e08ac3b315fddbc2c2acef9f587afebadbe31c66c6ce3ffecc",
+      "afe730ddd8bfe852539f1a69ed40d482ae198ac7c626a693485f702cffb78a45",
+      "48d4412eb53f03fbdf1a8e25cfca0f2af8c1c9ae09409c9c3083cb8bbe0244f4",
+      "1982d214389b273674be6978ce05aea6a86b0fea27c94c2c9e408ce820de78ac",
+      "b7f24fb0f774d793e201e568c945b3adae0c23840b830f296dd66d86c9c9707b",
+      "fcb1df20a1190dad430598fe4305b373124721a1d487cd86119253edcba3037c",
+      "7d5ad5f4bf46f49c33356d24bad8e1f402f10c75b9bc79e5e92d4229ac67b4d6"
+    ]
+  }
+}

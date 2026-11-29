@@ -1,0 +1,58 @@
+{
+  "type": "slitherlink",
+  "title": "Une seule *boucle*",
+  "intro": "Un casse-tête japonais au crayon, en trois manches. Lis les règles, échauffe-toi sur une petite grille, et termine par une grande.",
+  "payload": {
+    "stages": [
+      {
+        "title": "Un début en douceur",
+        "grid": [
+          "..12",
+          "1..2",
+          "11.2",
+          "1320"
+        ],
+        "solution": "RHsdIdv3g7ymQGYeJ8P8gKJVaQ0tyPKMt0p0GSnX8Je8RHkdJtv0gg==",
+        "hints": [
+          "Commence par le 0 dans le coin en bas à droite : aucun de ses quatre côtés n’est sur la boucle, donc barre-les tous.",
+          "La boucle ne s’arrête jamais : un point avec un seul trait doit continuer, et s’il ne reste qu’un côté libre à ce point, le trait passe par là. Un point avec trois côtés barrés n’a aucun trait."
+        ]
+      },
+      {
+        "title": "On prend le coup de main",
+        "grid": [
+          "1.2.12",
+          "0....1",
+          "...001",
+          "02....",
+          ".12233",
+          ".0...."
+        ],
+        "solution": "RHsdIdr2g72nQGYfJ8L8gKJUaQwtyfKMtkp1GSjW8Ja9RHkcJ9r0goOnQ2YYJsD8jqNXaAssyvKTtkl0HijU8Zm8RngaJ9n1/IKlQ2EZJcHzjqBW",
+        "hints": [
+          "Barre d’abord tous les côtés des cinq 0. Ça règle déjà beaucoup de bords.",
+          "Regarde les deux 3 côte à côte sur la cinquième ligne. Deux 3 voisins partagent toujours le trait entre eux, et utilisent tous deux leurs côtés extérieurs (tout à gauche du premier et tout à droite du second)."
+        ]
+      },
+      {
+        "title": "Pour de vrai",
+        "grid": [
+          "..1.2..",
+          "1...3..",
+          "1.0.2..",
+          "100..0.",
+          "...0...",
+          "...3...",
+          "22....."
+        ],
+        "solution": "RXsdIdv3g7ymQGYeJ8P9gKJUaA0tyfKMtkp1GSnW8Ja9RXkdJ9v0g4OnQ2cYJ8D8j6JWaAosyvOSt0l0HyjV8Zi9RngaJ9n1/IKkQmEZJcHyjqBWbgsvy+2StEhzHivU/5i/Rn4bJdjL/IClRWEaJA==",
+        "hints": [
+          "Barre les côtés de tous les 0. Le 3 juste sous un 0 (sixième ligne) a perdu son côté du haut, donc ses trois autres côtés sont sur la boucle.",
+          "Quand tu bloques, essaie un « et si » : imagine qu’un côté est un trait et suis ce que ça impose. Si tu finis avec trois traits à un point ou un chiffre avec trop de côtés, ce côté doit être une croix."
+        ]
+      }
+    ]
+  },
+  "hints": [],
+  "doneTitle": "Une boucle, *parfaitement fermée.*"
+}

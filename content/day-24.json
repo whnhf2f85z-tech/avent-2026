@@ -1,0 +1,21 @@
+{
+  "type": "mastermind",
+  "title": "Trouve le *code*",
+  "intro": "Quatre pions de couleur, cachés en ligne. Chaque essai t’en apprend un peu plus.",
+  "payload": {
+    "length": 4,
+    "repeats": true,
+    "maxTries": 8,
+    "extraTries": 3
+  },
+  "hints": [
+    "Commence par des paires, comme Bordeaux, Bordeaux, Or, Or : les fiches qui reviennent ne parlent que de ces deux couleurs.",
+    "Un essai sans aucune fiche est une bonne nouvelle : aucune de ses couleurs n’est dans le code, tu peux les oublier."
+  ],
+  "doneTitle": "Code *trouvé.*",
+  "layout": "medium",
+  "answer": {
+    "salt": "7343db9268c2eb73",
+    "code": "UnkEMsunl76tCjwbbJ/7haRcLQB4nOw="
+  }
+}

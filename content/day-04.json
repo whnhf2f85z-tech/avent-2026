@@ -1,0 +1,49 @@
+{
+  "type": "memory",
+  "title": "Paires *parfaites*",
+  "intro": "Dix images d’hiver, chacune cachée deux fois. Retourne deux cartes à la fois et trouve toutes les paires.",
+  "card": {
+    "eyebrow": "Memory · dix paires",
+    "title": "Trouve toutes les *paires.*",
+    "how": [
+      "Retourne deux cartes. Une paire reste face visible.",
+      "Après 20 essais, toutes les cartes sont mélangées, même les paires trouvées.",
+      "Les dix paires ouvrent la porte."
+    ]
+  },
+  "payload": {
+    "images": [
+      "photo-01.jpg",
+      "photo-02.jpg",
+      "photo-03.jpg",
+      "photo-04.jpg",
+      "photo-05.jpg",
+      "photo-06.jpg",
+      "photo-07.jpg",
+      "photo-08.jpg",
+      "photo-09.jpg",
+      "photo-10.jpg"
+    ],
+    "reshuffleAfter": 20,
+    "alt": [
+      "Deux macareux sur une falaise enneigée",
+      "Un parapente au-dessus des Alpes",
+      "Un astéroïde et sa sonde",
+      "Une praline à la feuille d’or",
+      "Un globe ancien et une carte",
+      "Un échiquier à la lueur d’une lampe",
+      "Un avion dégivré sous la neige",
+      "Un sapin brodé au point de croix",
+      "Un entrepôt sur le port, un soir de neige",
+      "Une porte bordeaux de calendrier de l’Avent"
+    ],
+    "reshuffleCounts": "moves"
+  },
+  "hints": [
+    "Commence dans un coin et avance en lignes : les positions se retiennent mieux ainsi.",
+    {
+      "unlock": "peek"
+    }
+  ],
+  "doneTitle": "Le *duo parfait.*"
+}

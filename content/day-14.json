@@ -1,0 +1,22 @@
+{
+  "type": "nonogram",
+  "title": "Image *cachée*",
+  "intro": "Quelque part dans cette grille, il y a une image. Les chiffres disent où elle est : remplis les bonnes cases et elle apparaîtra.",
+  "payload": {
+    "name": "un sapin de Noël",
+    "palette": {
+      "t": "#E3C98E",
+      "g": "#2F5A43",
+      "o": "#C9A55C",
+      "r": "#7A2232",
+      "b": "#6E4A2E"
+    },
+    "picture": "R2cFJZCkjqO/X3wdMsb20v5XdRU6z/6TrwYsRGvW5oumR2VMY5en39a/XXwSJta63v4cdRou3/OP5gQkXn+P64emRSxLd4eqttb0XXNPf5K+3vwcJkd30u+PrU0uWibL54ekRWoeYo+Ts529Ug=="
+  },
+  "hints": [
+    "Commence par les plus grands chiffres. Un 10 remplit toute sa ligne, et un 8 dans une ligne de 10 couvre toujours les 6 cases du milieu, où qu’il commence.",
+    "Quand une ligne a toutes ses cases remplies, marque le reste avec ✕. Ces croix aident ensuite les lignes dans l’autre sens."
+  ],
+  "doneTitle": "Mon beau sapin, *roi des forêts.*",
+  "layout": "wide"
+}

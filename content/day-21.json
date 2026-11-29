@@ -1,0 +1,75 @@
+{
+  "type": "traits",
+  "title": "Six *indices*",
+  "intro": "Quelque part dans le monde, un pays a une histoire à raconter. Chaque proposition te donne six indices sur où chercher ensuite.",
+  "payload": {
+    "guessesPerCountry": 5,
+    "rounds": [
+      {
+        "hints": [
+          "Il a une côte sur la mer Noire.",
+          "L’alphabet cyrillique y a été créé, il y a plus de mille ans."
+        ]
+      },
+      {
+        "hints": [
+          "Il est en Amérique centrale.",
+          "C’était un cœur de la civilisation maya : les ruines de Tikal s’y trouvent."
+        ]
+      },
+      {
+        "hints": [
+          "Il s’étend sur deux continents.",
+          "C’est le plus grand pays du monde par sa superficie."
+        ]
+      },
+      {
+        "hints": [
+          "Il est sur la péninsule Arabique.",
+          "Il abrite le plus haut bâtiment du monde."
+        ]
+      },
+      {
+        "hints": [
+          "C’est un petit pays enclavé d’Afrique de l’Est.",
+          "On l’appelle le « pays des mille collines »."
+        ]
+      },
+      {
+        "hints": [
+          "Il compte plus de 17 000 îles.",
+          "Sa capitale, Jakarta, est sur l’île de Java."
+        ]
+      },
+      {
+        "hints": [
+          "Son drapeau a une roue au milieu.",
+          "En 2023, il a dépassé la Chine comme pays le plus peuplé du monde."
+        ]
+      },
+      {
+        "hints": [
+          "Plus de 80 % de ses mammifères ne vivent nulle part ailleurs.",
+          "Sa capitale a été construite de toutes pièces, comme compromis entre ses deux plus grandes villes."
+        ]
+      }
+    ],
+    "extraGuesses": 3
+  },
+  "hints": [],
+  "doneTitle": "Six sur six, *trouvé.*",
+  "answer": {
+    "salt": "c28e14d1010c45e7",
+    "countries": [
+      "JlM=",
+      "I0A=",
+      "NkE=",
+      "JVE=",
+      "NkM=",
+      "LVA=",
+      "LVo=",
+      "JUE="
+    ]
+  },
+  "layout": "wide"
+}

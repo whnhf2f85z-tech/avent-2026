@@ -1,0 +1,23 @@
+{
+  "type": "sliding",
+  "title": "Pièce par *pièce*",
+  "intro": "Un souvenir s’est un peu mélangé. Fais glisser les pièces pour le revoir.",
+  "card": {
+    "eyebrow": "Photo à glisser · 3 × 3",
+    "title": "Remets le *souvenir en place.*",
+    "how": [
+      "Touche une pièce à côté du trou, ou n’importe quelle pièce de sa ligne ou colonne, pour la faire glisser.",
+      "Jette un œil à l’image quand tu veux : c’est gratuit.",
+      "La porte s’ouvre quand chaque pièce est à sa place."
+    ]
+  },
+  "payload": {
+    "image": "photo.jpg",
+    "size": 3
+  },
+  "hints": [
+    "Résous d’abord la ligne du haut, puis n’y touche plus.",
+    "Ensuite, la colonne de gauche. Les quatre dernières pièces se placent presque toutes seules."
+  ],
+  "doneTitle": "Une image *parfaite.*"
+}

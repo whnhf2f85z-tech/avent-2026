@@ -1,0 +1,53 @@
+{
+  "type": "ordering",
+  "title": "Noël à travers les *âges*",
+  "intro": "Neuf classiques de Noël, une seule frise. Mets-les dans l’ordre, du plus ancien au plus récent.",
+  "card": {
+    "eyebrow": "Frise · neuf événements",
+    "title": "Le plus ancien en haut, *le plus récent en bas.*",
+    "how": [
+      "Fais glisser chaque événement par sa poignée, ou déplace-le avec les flèches.",
+      "Vérifier te dit combien sont à la bonne place.",
+      "Les neuf dans l’ordre ouvrent la porte."
+    ]
+  },
+  "searchable": true,
+  "payload": {
+    "prompt": "Mets-les dans l’ordre : le plus ancien en haut, le plus récent en bas.",
+    "labels": {
+      "first": "Le plus ancien",
+      "last": "Le plus récent"
+    },
+    "feedback": "count",
+    "items": [
+      "Les publicités Coca-Cola avec le père Noël en rouge commencent",
+      "La première carte de Noël commerciale est envoyée à Londres",
+      "« All I Want for Christmas Is You » sort",
+      "Les premières guirlandes électriques de sapin",
+      "« The Holiday » sort",
+      "Rudolph, le renne au nez rouge, est créé",
+      "« Jingle Bells » est publié",
+      "« Maman, j’ai raté l’avion ! » sort au cinéma",
+      "Le premier calendrier de l’Avent imprimé, en Allemagne"
+    ]
+  },
+  "hints": [
+    "La carte et la chanson datent toutes deux du XIXe siècle, et les guirlandes aussi.",
+    "Les trois derniers sont un film, une chanson et un autre film. La chanson est arrivée entre les deux films."
+  ],
+  "doneTitle": "Un vrai *historien.*",
+  "answer": {
+    "salt": "fabfc801d43b85ef",
+    "parts": [
+      "a2f0f91a4ab97cbb32d830832152e6fc3fa7da91b969ce3722b8ce1cce1b6a49",
+      "adabcfed6a60928d0e0b567f84bba2d089949610cc78095bb1de1c951040116e",
+      "2601c5f715bc4cede422b416d121888d94ded92feb45535e30f9df3e3343ed77",
+      "e67922b745ea336bb2842bedc5b72b695809b9ccbaa22141e5d6de5ff4765c9c",
+      "aa55b533666e21426c377b945592e7d817369259a45f54f516c24b04ea9c43c6",
+      "54bf5d290985454d7c2500c17fdf773c280889961c2153ca68b6cb765ff580d1",
+      "c1db56db8d1bc1409e0f75b948a278cffabbb7f3aa9ed08d412888e60ee42034",
+      "f2c84dfab5da747a0097a7bb8fd5317deae04a516fd7a4e25fded4bf24d5eb7e",
+      "a4cda69c626842e4f02c9309be647a5229fe75ee1435ed200b2a53250841d5d6"
+    ]
+  }
+}

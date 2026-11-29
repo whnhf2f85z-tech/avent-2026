@@ -1,0 +1,32 @@
+{
+  "type": "photomap",
+  "title": "C’était *où ?*",
+  "intro": "Cette jolie maison a un air de déjà-vu, non ? Tu sais où elle se trouve ? Place une épingle à moins de 200 m de l’endroit.",
+  "card": {
+    "eyebrow": "Photo et carte",
+    "title": "Épingle *l’endroit.*",
+    "how": [
+      "Regarde bien la photo. Touche-la pour l’agrandir.",
+      "Zoome sur la carte et place ton épingle.",
+      "À moins de 200 m de l’endroit, la porte s’ouvre."
+    ]
+  },
+  "payload": {
+    "image": "photo.jpg",
+    "question": "Où se trouve cette maison ?",
+    "radiusKm": 0.2,
+    "start": {
+      "lat": 10,
+      "lon": 15,
+      "zoom": 2
+    }
+  },
+  "hints": [
+    "Ne cherche pas trop loin.",
+    "Repense à tes années de lycée."
+  ],
+  "answer": {
+    "salt": "84b093a607893ce8",
+    "at": "ZCYeeoKmmeb4HDxJetfu2fgUY1V//A=="
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "type": "chess",
+  "title": "Les blancs font *mat*",
+  "intro": "Deux problèmes d’échecs, joués sur l’échiquier. D’abord un mat en un coup, puis un mat en deux. Les noirs se défendront.",
+  "payload": {
+    "stages": [
+      {
+        "title": "Mat en un",
+        "fen": "r4rk1/pp3pp1/2n2q2/7Q/8/3B4/PP3PPP/2R3K1 w - - 0 1",
+        "mateIn": 1,
+        "hints": [
+          "Le fou en d3 vise déjà le côté du roi noir.",
+          "La case faible est h7. Ton fou la couvre déjà, donc une autre pièce peut s’y poser sans risque."
+        ]
+      },
+      {
+        "title": "Mat en deux",
+        "fen": "1r5k/p5pp/7N/3Q4/8/8/1q3PPP/6K1 w - - 0 1",
+        "mateIn": 2,
+        "hints": [
+          "Parfois, il faut sacrifier la dame. Regarde la case g8.",
+          "Une fois que la tour a pris en g8, le roi noir est emmuré par ses propres pièces. Un seul échec du cavalier suffit (un « mat à l’étouffée »)."
+        ]
+      }
+    ]
+  },
+  "hints": [],
+  "doneTitle": "Échec et mat, *deux fois.*",
+  "layout": "wide"
+}

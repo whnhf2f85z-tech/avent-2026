@@ -1,0 +1,81 @@
+{
+  "type": "quiz",
+  "title": "Tout sur les *macareux*",
+  "intro": "Cinq questions sur l’oiseau marin préféré de tous. Cinq bonnes réponses ouvrent la première porte.",
+  "card": {
+    "eyebrow": "Quiz · cinq questions",
+    "title": "Les *cinq justes.*",
+    "how": [
+      "Choisis une réponse par question.",
+      "Vérifier te dit si les cinq sont justes, pas laquelle ne l’est pas.",
+      "Cinq bonnes réponses ouvrent la porte."
+    ]
+  },
+  "searchable": true,
+  "payload": {
+    "shuffle": true,
+    "feedback": "none",
+    "questions": [
+      {
+        "question": "Combien de temps un macareux peut-il vivre dans la nature ?",
+        "options": [
+          "3 à 5 ans",
+          "Environ 20 ans, parfois bien plus",
+          "50 à 60 ans",
+          "Plus de 100 ans"
+        ]
+      },
+      {
+        "question": "Quel pays abrite le plus de macareux moines ?",
+        "options": [
+          "La Norvège",
+          "L’Écosse",
+          "L’Islande",
+          "Le Canada"
+        ]
+      },
+      {
+        "question": "Que mangent surtout les macareux ?",
+        "options": [
+          "Des algues",
+          "De petits poissons, comme les lançons et les harengs",
+          "Des insectes attrapés en vol",
+          "Des crabes et des moules"
+        ]
+      },
+      {
+        "question": "Quand peut-on voir des macareux sur la terre ferme ?",
+        "options": [
+          "Toute l’année",
+          "Seulement en hiver",
+          "Du printemps à l’été, environ d’avril à août",
+          "Seulement les jours de tempête"
+        ]
+      },
+      {
+        "question": "Quelle taille fait un macareux adulte, du bec à la queue ?",
+        "options": [
+          "Environ 10 cm",
+          "Environ 30 cm",
+          "Environ 60 cm",
+          "Environ 1 mètre"
+        ]
+      }
+    ]
+  },
+  "hints": [
+    "Pense à l’île froide célèbre pour ses volcans et ses geysers.",
+    "Les macareux sont des oiseaux marins : ils passent l’essentiel de l’année au large et ne viennent à terre que pour se reproduire."
+  ],
+  "doneTitle": "Tout simplement *parfait.*",
+  "answer": {
+    "salt": "af605455f61252a6",
+    "parts": [
+      "6fe1d8d19c668c58e35d386984adda06e0ce122f0c525b10300da4bea975fe9e",
+      "61ee3e2afce150b53dcf7d2b75512c4de05f8a808bc8a46b5c3257c74a7193fd",
+      "53ce37f6d1f04ac6f58f23f32ee6d22d4494ebdf8d1e823b68d7ee20af32fef4",
+      "f4c4d8192a2080e012c323d4a8de478dd679c78c068a2fca08a626a689951c81",
+      "f3096a0bdc7affb11c29202f61c1c5b4b049595922b75527995a22aeca9efe60"
+    ]
+  }
+}

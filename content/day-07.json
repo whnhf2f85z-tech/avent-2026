@@ -1,0 +1,344 @@
+{
+  "type": "logos",
+  "title": "Passeports *chocolat*",
+  "intro": "Un paquet de cartes chocolatées. Chacune montre une marque : tape le pays où elle a été fondée, et la carte suivante arrive aussitôt. Pas de retour en arrière ! Certaines marques sont encore fabriquées chez elles, d’autres ont voyagé depuis.",
+  "card": {
+    "eyebrow": "Paquet de cartes · huit marques",
+    "title": "Trouve le *pays d’origine.*",
+    "how": [
+      "Chaque carte montre une marque de chocolat.",
+      "Tape le pays où elle a été fondée. La carte suivante arrive ; pas de retour en arrière.",
+      "Huit bonnes réponses ouvrent la porte. Sinon, le paquet est remélangé."
+    ]
+  },
+  "searchable": true,
+  "doneTitle": "Un vrai *connaisseur.*",
+  "payload": {
+    "perRound": 8,
+    "toWin": 8,
+    "autoNext": true,
+    "items": [
+      {
+        "id": "01",
+        "image": "card-01.png",
+        "hint": "Son pays est célèbre pour le thé de l’après-midi, les cabines téléphoniques rouges et les bus à impériale."
+      },
+      {
+        "id": "02",
+        "image": "card-02.png",
+        "hint": "Son pays est célèbre pour les coucous, la fondue au fromage et les trains qui partent à l’heure pile."
+      },
+      {
+        "id": "03",
+        "image": "card-03.png",
+        "hint": "Son pays est célèbre pour ses boulettes de viande, ses meubles en kit et ABBA."
+      },
+      {
+        "id": "04",
+        "image": "card-04.png",
+        "hint": "Son pays est célèbre pour l’Oktoberfest, ses autoroutes et des centaines de sortes de pain."
+      },
+      {
+        "id": "05",
+        "image": "card-05.png",
+        "hint": "Ne te fie pas aux mots du logo : pense pâtes, Vespa et collines de noisetiers du Piémont."
+      },
+      {
+        "id": "06",
+        "image": "card-06.png",
+        "hint": "Pas là où elle est surtout fabriquée aujourd’hui ! Elle est née au bord d’un lac, dans une ville horlogère, d’un pays à quatre langues officielles."
+      },
+      {
+        "id": "07",
+        "image": "card-07.png",
+        "hint": "Son pays est célèbre pour ses gaufres, ses frites et ses héros de BD comme Tintin."
+      },
+      {
+        "id": "08",
+        "image": "card-08.svg",
+        "hint": "Son pays est célèbre pour ses tulipes, ses moulins et plus de vélos que d’habitants."
+      },
+      {
+        "id": "09",
+        "image": "card-09.png",
+        "hint": "Sa forme rappelle une célèbre montagne en pyramide, et elle est née dans une capitale avec un ours sur ses armoiries."
+      },
+      {
+        "id": "10",
+        "image": "card-10.png",
+        "hint": "Son pays est célèbre pour les sushis, les cerisiers en fleurs et les trains à grande vitesse."
+      }
+    ],
+    "text": {
+      "noun": "carte",
+      "placeholder": "Pays",
+      "alt": "Logo d’une marque de chocolat",
+      "rules": [
+        "8 cartes, une marque sur chacune.",
+        "Tape le pays où la marque a été fondée. La carte suivante arrive aussitôt, et pas de retour en arrière.",
+        "Il faut les 8 justes. Sinon, le paquet est remélangé. Chaque carte a un indice si besoin."
+      ]
+    }
+  },
+  "hints": [],
+  "answer": {
+    "salt": "7272f96a420417a6",
+    "items": {
+      "10": {
+        "hashes": [
+          "bc64bae3e070114bb468d3bf11239bcf804459b46136ebd7df101943cf901ef2",
+          "8cf283689557e5f921ff4a0d12bc04ad3e789e20be8585e9567bb67150561b26"
+        ],
+        "fuzzy": [
+          {
+            "v": "Xn0CJor1",
+            "d": 1
+          },
+          {
+            "v": "V30TJpX0meQ=",
+            "d": 1
+          }
+        ]
+      },
+      "01": {
+        "hashes": [
+          "4f598dec975c5dbe554b6fc5872881b42076bec665999b01af5fa4f2d1c312f2",
+          "d0adda5f8a370b928edcfd58af85a387c610ab22155bf04a1c7875945e222137",
+          "01619fb69e422080645fc0c22abca62fd999d347e6e408f2fdb1d85154d31e28",
+          "a738a098d428b1ef572ea0fa4bbcd78f901079fffcd7f8452f789a69bc1eedca"
+        ],
+        "fuzzy": [
+          {
+            "v": "RXobIoD/1+qiQmoMJcA=",
+            "d": 1
+          },
+          {
+            "v": "V2YXN5G7lfOiWGwBJA==",
+            "d": 1
+          },
+          {
+            "v": "UmYbIoTymQ==",
+            "d": 1
+          },
+          {
+            "v": "VXoVOoT1kw==",
+            "d": 1
+          },
+          {
+            "v": "UXoVOoDvkvO5SQ==",
+            "d": 1
+          },
+          {
+            "v": "QnsLN5D2kqG+QmQ=",
+            "d": 1
+          },
+          {
+            "v": "V2YdJZb5hei/TWMGI8i2",
+            "d": 1
+          },
+          {
+            "v": "V2YdlXr5hei/TWMGI8i2",
+            "d": 1
+          },
+          {
+            "v": "VXoVOoT1k6G+Rw==",
+            "d": 1
+          }
+        ]
+      },
+      "02": {
+        "hashes": [
+          "fec20e7a80f02a19179b295a2eb0e072f399b262f9f6e62c8affe2014f02f187",
+          "b5dbe4a04225b45f7155d68ea74f2254956dbc693cfd9c85e744bbc27ce16e6c"
+        ],
+        "fuzzy": [
+          {
+            "v": "Q2MbIp/+he2qQmk=",
+            "d": 1
+          },
+          {
+            "v": "Q2EbJZb+",
+            "d": 1
+          },
+          {
+            "v": "Q3caIYDyjQ==",
+            "d": 1
+          },
+          {
+            "v": "Q2IbLJ/+heA=",
+            "d": 1
+          }
+        ]
+      },
+      "03": {
+        "hashes": [
+          "77a51dab2269286d8d703d803c50562b2fdc162e0c267f9e2be26317dcd26bb7"
+        ],
+        "fuzzy": [
+          {
+            "v": "Q2MXMoD1",
+            "d": 1
+          },
+          {
+            "v": "Q2IXJIz8kg==",
+            "d": 1
+          },
+          {
+            "v": "Q3caIYD/ku8=",
+            "d": 1
+          }
+        ]
+      },
+      "04": {
+        "hashes": [],
+        "fuzzy": [
+          {
+            "v": "V3EAO4T1jg==",
+            "d": 1
+          },
+          {
+            "v": "VHEHIpb4n+2qQmk=",
+            "d": 1
+          },
+          {
+            "v": "UXgeM4j6kO+u",
+            "d": 1
+          },
+          {
+            "v": "V3EAO4T1nuA=",
+            "d": 1
+          }
+        ]
+      },
+      "05": {
+        "hashes": [
+          "7c7356923235a5ba2868f98fdf6c6f195357d1b4ebfbe04d1ecdb3a8dd42ef2a"
+        ],
+        "fuzzy": [
+          {
+            "v": "WWATOoz6",
+            "d": 1
+          },
+          {
+            "v": "WWATOoz+",
+            "d": 1
+          },
+          {
+            "v": "WWATOoz+mQ==",
+            "d": 1
+          }
+        ]
+      },
+      "06": {
+        "hashes": [
+          "6b2d4c18b4ea6884a48b1d293051f81224211a24363a522a08f69463b10add0d",
+          "56c1078feefdb90b9374ed489d0b9013c2ba02810abd26da4e9d86168d4da44b"
+        ],
+        "fuzzy": [
+          {
+            "v": "Q2MbIp/+he2qQmk=",
+            "d": 1
+          },
+          {
+            "v": "Q2EbJZb+",
+            "d": 1
+          },
+          {
+            "v": "Q3caIYDyjQ==",
+            "d": 1
+          },
+          {
+            "v": "Q2IbLJ/+heA=",
+            "d": 1
+          }
+        ]
+      },
+      "07": {
+        "hashes": [],
+        "fuzzy": [
+          {
+            "v": "UnEeMYzumg==",
+            "d": 1
+          },
+          {
+            "v": "UnEeMYzqguQ=",
+            "d": 1
+          },
+          {
+            "v": "UnEeMYz+",
+            "d": 1
+          },
+          {
+            "v": "UnEeMYz+mQ==",
+            "d": 1
+          }
+        ]
+      },
+      "08": {
+        "hashes": [],
+        "fuzzy": [
+          {
+            "v": "XnEGPoDpm+ClSH4=",
+            "d": 1
+          },
+          {
+            "v": "RHwXdov+g+muXmEJJMmr",
+            "d": 1
+          },
+          {
+            "v": "WHseOoT1kw==",
+            "d": 1
+          },
+          {
+            "v": "XnEWM5f3lu+v",
+            "d": 1
+          },
+          {
+            "v": "QHULJcX5lvI=",
+            "d": 1
+          },
+          {
+            "v": "Xn0XMoDpm+ClSGg=",
+            "d": 1
+          }
+        ]
+      },
+      "09": {
+        "hashes": [
+          "9ed3d5b8fe19990341aea6bd6e0a21625526bda8fa0c7f3f5550307b028ebdd5",
+          "a13be64bbe8a46bc94b8783e408feabfa73d5fd916d0531b5f35dd3a5d90f231"
+        ],
+        "fuzzy": [
+          {
+            "v": "Q2MbIp/+he2qQmk=",
+            "d": 1
+          },
+          {
+            "v": "Q2EbJZb+",
+            "d": 1
+          },
+          {
+            "v": "Q3caIYDyjQ==",
+            "d": 1
+          },
+          {
+            "v": "Q2IbLJ/+heA=",
+            "d": 1
+          }
+        ]
+      }
+    },
+    "names": {
+      "10": "enUCN4s=",
+      "01": "ZXobIoD/18qiQmoMJcA=",
+      "02": "Y2MbIp/+he2qQmk=",
+      "03": "Y2MXMoD1",
+      "04": "d3EAO4T1jg==",
+      "05": "eWATOpw=",
+      "06": "Y2MbIp/+he2qQmk=",
+      "07": "cnEeMYzumg==",
+      "08": "fnEGPoDpm+ClSH4=",
+      "09": "Y2MbIp/+he2qQmk="
+    }
+  }
+}

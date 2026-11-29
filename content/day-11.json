@@ -1,0 +1,77 @@
+{
+  "type": "handwriting",
+  "title": "Bonjour, *bonjour*",
+  "intro": "Un seul mot, en deux langues et trois étapes : bonjour. Écris-le de mémoire en russe, puis en mandarin, et pour finir : écoute bien.",
+  "card": {
+    "eyebrow": "Mémoire et écriture · trois étapes",
+    "title": "Retiens-le, puis *écris-le.*",
+    "how": [
+      "Un mot s’affiche pendant 30 secondes. Retiens-le.",
+      "Écris-le de mémoire : d’abord en russe, puis en mandarin.",
+      "Enfin, choisis ce que tu entends. Les trois étapes ouvrent la porte."
+    ]
+  },
+  "payload": {
+    "steps": [
+      {
+        "title": "Russe",
+        "language": "ru",
+        "lenient": true
+      },
+      {
+        "title": "Mandarin",
+        "language": "zh",
+        "input": "candidates"
+      },
+      {
+        "title": "Écoute",
+        "language": "zh",
+        "input": "listen",
+        "options": [
+          {
+            "text": "你好",
+            "reading": "nǐ hǎo",
+            "meaning": "bonjour",
+            "audio": "clip-3.m4a"
+          },
+          {
+            "text": "你好吗",
+            "reading": "nǐ hǎo ma",
+            "meaning": "comment ça va ?",
+            "audio": "clip-5.m4a"
+          },
+          {
+            "text": "晚上好",
+            "reading": "wǎnshang hǎo",
+            "meaning": "bonsoir",
+            "audio": "clip-2.m4a"
+          },
+          {
+            "text": "再见",
+            "reading": "zàijiàn",
+            "meaning": "au revoir",
+            "audio": "clip-4.m4a"
+          },
+          {
+            "text": "谢谢",
+            "reading": "xièxie",
+            "meaning": "merci",
+            "audio": "clip-1.m4a"
+          }
+        ]
+      }
+    ],
+    "showSeconds": 30,
+    "againSeconds": 15,
+    "againRappen": 2
+  },
+  "hints": [],
+  "answer": {
+    "salt": "caf79fc482f9fd4d",
+    "steps": [
+      "H2VXNsKwgO7l/MS0nS41bCan5rLI1v7GpVkqEWSA+o6+RTMBM5KngMXgWWRRbcL+jswufg==",
+      "H2VXNsKwgO7lyObF+FswnrhVIQYrkLuKsB5xG3iC8YCmBi8ANcb4r7qx",
+      "H2VAP9O00fb9V3mBoF5oGSlVaUE5m6eKsxF/W2Da/I6oRafO+gFnSQJc7CcHPN6zwfkXLlg6n7CW/kc3y5cnKBwNhrbHJti29IPuSzkTfNK5g/IBJhb3IhoULLRvFH+fq9LtVzcRLNmT7ZnpX7bdvhxnEeEQdkErwvLP+F5gEDiF5d6u"
+    ]
+  }
+}

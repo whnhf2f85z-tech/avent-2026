@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0E1712">
+  <title>Avent 2026</title>
+  <meta name="description" content="Vingt-cinq portes, une énigme par jour jusqu’à Noël.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="img/icons/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Avent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Bad+Script&family=Marck+Script&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Symbols+2&text=%E2%99%9A%E2%99%9B%E2%99%9C%E2%99%9D%E2%99%9E%E2%99%9F&display=block">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <header class="topbar">
+    <div id="title" class="brand" role="heading" aria-level="1">
+      <svg class="brand__flake" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.6 6.5 5.5 11.4 12 12-6.5.6-11.4 5.5-12 12-.6-6.5-5.5-11.4-12-12C6.5 11.4 11.4 6.5 12 0z" fill="currentColor"/></svg>
+      <span class="brand__word">Avent</span><span class="brand__year">2026</span>
+    </div>
+    <div id="stats" class="topbar__stats" hidden>
+      <div class="streak">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.6 3-2.8 4.6-2.8 8.2A2.8 2.8 0 0 0 12 14c1.6 0 2.8-1.2 2.8-2.8 0-.9-.3-1.6-.8-2.3 2.2 1 4 3.5 4 6.3A6 6 0 0 1 6 15.2C6 9.6 11 7.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        <span id="streak"></span>
+      </div>
+      <div class="fund" aria-label="Points">
+        <span class="fund__label">Points</span>
+        <span id="total" class="fund__amount"></span>
+      </div>
+    </div>
+  </header>
+  <main id="app"><p class="note">Chargement…</p></main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

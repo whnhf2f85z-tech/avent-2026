@@ -1,0 +1,142 @@
+{
+  "type": "match",
+  "title": "Fait ou *fuselage*",
+  "intro": "Dix avions, dix anecdotes. Place le bon avion et la bonne image à côté de chaque anecdote.",
+  "card": {
+    "eyebrow": "Associations · dix avions",
+    "title": "Associe chaque *anecdote.*",
+    "how": [
+      "À côté de chaque anecdote, fais glisser le bon avion et la bonne image, ou touche deux cases pour les échanger.",
+      "Vérifier te dit combien sont justes, pas lesquelles.",
+      "Dix bonnes réponses ouvrent la porte."
+    ]
+  },
+  "payload": {
+    "prompt": "Quel avion va avec chaque anecdote ?",
+    "facts": [
+      "Deux ponts passagers complets du nez à la queue : le plus gros avion de ligne du monde.",
+      "Sur la version cargo, tout le nez se relève pour charger la marchandise directement par l’avant.",
+      "Son nez s’abaissait au décollage et à l’atterrissage pour que les pilotes voient la piste. Londres–New York prenait environ 3 h 30.",
+      "Les passagers assombrissent les hublots avec un bouton au lieu de baisser un volet.",
+      "Le cadre noir autour de ses vitres de cockpit lui donne l’air d’un raton laveur masqué.",
+      "En forme de baleine, il transporte des tronçons d’avions entiers entre les usines Airbus.",
+      "L’avion le plus lourd jamais construit : six moteurs, et conçu pour porter une navette spatiale sur son dos.",
+      "Ses moteurs ont l’air aplatis en dessous, car l’avion est très près du sol.",
+      "Ses bouts d’ailes se replient au sol, pour que ses ailes immenses tiennent aux portes d’embarquement normales.",
+      "SWISS a été sa toute première compagnie, et il est né Bombardier avant qu’Airbus ne le reprenne."
+    ],
+    "choices": [
+      "Airbus A220",
+      "Airbus A350",
+      "Airbus A380",
+      "Airbus Beluga",
+      "Antonov An-225 Mriya",
+      "Boeing 737",
+      "Boeing 747",
+      "Boeing 777X",
+      "Boeing 787 Dreamliner",
+      "Concorde"
+    ],
+    "pictures": [
+      "plane-01.jpg",
+      "plane-02.jpg",
+      "plane-03.jpg",
+      "plane-04.jpg",
+      "plane-05.jpg",
+      "plane-06.jpg",
+      "plane-07.jpg",
+      "plane-08.jpg",
+      "plane-09.jpg",
+      "plane-10.jpg"
+    ],
+    "labels": {
+      "fact": "Anecdote",
+      "choice": "Avion",
+      "picture": "Picture"
+    },
+    "feedback": "count",
+    "credits": [
+      {
+        "by": "4300streetcar",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Japan_Airlines_Boeing_787-9_JA867J_after_departing_Runway_33L_Boston_Feb_2025_3.jpg"
+      },
+      {
+        "by": "Maarten Visser from Capelle aan den IJssel, Nederland",
+        "license": "CC BY-SA 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:A6-EDY_A380_Emirates_31_jan_2013_jfk_(8442269364)_(cropped).jpg"
+      },
+      {
+        "by": "MarcelX42",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Hamburg-Finkenwerder_Airport_Airbus_Transport_International_Airbus_A330-743L_Beluga_XL_F-GXLH_(DSC09359).jpg"
+      },
+      {
+        "by": "Montague Smith\nderivative work: Altair78",
+        "license": "GFDL 1.2",
+        "source": "https://commons.wikimedia.org/wiki/File:South_African_Airlink_Boeing_737-200_Advanced_Smith.jpg"
+      },
+      {
+        "by": "Eduard Marmet",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:British_Airways_Concorde_G-BOAC_03.jpg"
+      },
+      {
+        "by": "Dan Nevill from Seattle, WA, United States",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:777X_Roll-Out_(40407373023)_(cropped).jpg"
+      },
+      {
+        "by": "Bidgee",
+        "license": "CC BY-SA 3.0 au",
+        "source": "https://commons.wikimedia.org/wiki/File:Cathay_Pacific_(B-LRA)_Airbus_A350-941_departing_Sydney_Airport_(3).jpg"
+      },
+      {
+        "by": "Kvdh",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:YL-AAP_AirBaltic_Airbus_A220-300_approaching_BRU_16_August_2025.jpg"
+      },
+      {
+        "by": "Myroslav Kaplun",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Antonov_Design_Bureau_Antonov_An-225_Mriya_at_Leipzig_Halle_(EDDP-LEJ).jpg"
+      },
+      {
+        "by": "Iberia Airlines",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:B-747_Iberia.jpg"
+      }
+    ]
+  },
+  "hints": [],
+  "answer": {
+    "salt": "5e2ab7bac2d9bcb2",
+    "parts": [
+      "21efc073883a23dd80a4498a5a1170116d1ea5792e555c581874e5222518126d",
+      "707c7dd9dec97dfb3e4e22142637833db365a1f52e255a729a9123acee5f280a",
+      "762a793aac3f2c95b3b3e57e468016acdab094724b82b9e4d775ad48d9947f6c",
+      "f7a8c7d1855430c4a88123bc087a2fe0708fcd65645d586a921151c10d8d42a6",
+      "8ba6a9e3ab201aa0c6be82f5eb01a864505dbe243f7c40444330248b67b5b896",
+      "2145bcbc2c51f24af391c9d98b9f9a9a083a49b5c4ceb151b274126c2fdc24f7",
+      "d26227e00c12b0997d12944e532db8e9153a57a10a3983d7ef660110c02e81f8",
+      "290ea4648268b3d191696bc464348430d06466cd9540374433955179ba29e5da",
+      "50bdb84d22524d2329a0ab2d6579856b6d5c3485345d50138d6f59ef34cb8d09",
+      "16d85cef90c36c08d5c88d1ea092219c75820b48c4ef49f85a91525051f4c332"
+    ],
+    "pictures": {
+      "salt": "5e2ab7bac2d9bcb2:pictures",
+      "parts": [
+        "ef692723421e429f5dbf0f00185f0ef6f43454a374db75a8f63416ea6f8eec94",
+        "4226b44deee4cf2b8e719aa8f9041c792aefcfe3b49cb35d8ea9881b9025496d",
+        "c7f8199663d9a419b79386ed35f3cac7cf71fd08f3313c24e0b8c6b69bce36b6",
+        "bd29135308052eee52708fa736553931c0454e4991ed61d7e2e97fe6308c7709",
+        "26c7cbfb72ca76479f0bc26625f6b3297efca3a8a53ffdc753f816ada9c93d08",
+        "2b18a67c964b6fd45eff54d9077cddd34a17e6958b11c1fe0d43a6b286e24840",
+        "d258cbdf7470b3df5a7e23fa9c746734cf3521bd1537d56bc9a55720504262a4",
+        "ab0e944e954c7a24e2f5f90ac234f1ef9b69052086ebd5ba62ef95cf9233e07f",
+        "1a022872a08d7bbaa2688c1ffeeb4fd0abbe0b5315409b82d2843f125b76a115",
+        "a15873079067c903d9a09af1f9b52a3ff50398de26b441a8e11633e7b610e367"
+      ]
+    }
+  }
+}

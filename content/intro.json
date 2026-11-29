@@ -1,0 +1,55 @@
+{
+  "_comment": "Intro story shown the first time the calendar is opened. Edit freely. *words* in a title are set in italic. {hintCost} is replaced by the hint price from config.js. \"aside\" is an italic burgundy line after the text; \"facts\": true shows the chocolate numbers (from config.js). Photos live in img/story/.",
+  "pages": [
+    {
+      "title": "Oh oh… *une petite seconde.*",
+      "photo": "s1-window.jpg",
+      "caption": "Zurich, un soir de décembre",
+      "text": [
+        "Noël approche. Les magasins passent Mariah Carey en boucle, le vin chaud mijote, et quelque part dans le Grand Nord, un lutin fait une petite crise de nerfs logistique.",
+        "Ce qui ne peut vouloir dire qu’une chose : c’est la saison du calendrier de l’Avent."
+      ]
+    },
+    {
+      "title": "Un rapport *top secret*",
+      "photo": "s2-dossier.jpg",
+      "caption": "Confidentiel · pôle Nord",
+      "text": [
+        "La nouvelle est arrivée au pôle Nord : tu adores les quiz et les défis en tout genre, et tu étais un brin envieuse d’un certain calendrier que les lutins concoctaient.",
+        "Les lutins ont tenu une réunion d’urgence. Verdict unanime : il t’en fallait un aussi."
+      ],
+      "aside": "Alors en voici une version, rien que pour toi."
+    },
+    {
+      "title": "25 portes, *25 énigmes*",
+      "photo": "s3-cabinet.jpg",
+      "caption": "Du 1er au 25 décembre",
+      "text": [
+        "Derrière chaque porte se cache un jeu : quiz, énigmes, codes secrets, et quelques casse-têtes qui pourraient te faire douter de mes bonnes intentions (et te demander si je ne cherche pas, plus ou moins, à te donner des cheveux blancs).",
+        "Certains sont gentils. D’autres sont méchants. Quelques-uns sont faits pour la sieste d’Andréa, et d’autres pour patienter dans les salles d’attente de tes rendez-vous."
+      ]
+    },
+    {
+      "title": "Comment marchent les *points*",
+      "photo": "s4-pralines.jpg",
+      "caption": "Le tableau des points",
+      "text": [
+        "Résous une porte le jour même et tu gagnes ses points. Plus l’énigme est difficile, plus elle rapporte.",
+        "Si tu rates le jour, la porte reste ouverte pour le plaisir, mais ses points sont perdus. Un indice coûte {hintCost}. Les mauvaises réponses ne coûtent rien, alors tente ta chance sans honte.",
+        "Le 25, la grande finale révèle ton score."
+      ],
+      "facts": true
+    },
+    {
+      "title": "Une dernière *règle*",
+      "photo": "s5-bestie.jpg",
+      "caption": "Maître Mélengeon garde un œil sur tout",
+      "text": [
+        "Pas de triche. Les lutins regardent."
+      ],
+      "aside": "(Moi aussi.)"
+    }
+  ],
+  "signature": "Avec toute mon amitié, Léa",
+  "startButton": "Ouvrons quelques portes"
+}

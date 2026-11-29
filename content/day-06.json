@@ -1,0 +1,34 @@
+{
+  "type": "yakazu",
+  "title": "Des chiffres en *série*",
+  "intro": "Un casse-tête du dimanche, entre mots croisés et sudoku. Chaque série de cases, en ligne ou en colonne, a sa petite règle.",
+  "card": {
+    "eyebrow": "Logique des chiffres · Yakazu",
+    "title": "Remplis chaque *case blanche.*",
+    "how": [
+      "Touche une case, puis un chiffre. Notes permet de noter des candidats ; les erreurs deviennent rouges.",
+      "Dans chaque série de cases blanches, une série de 2 contient 1 et 2, une série de 3 contient 1, 2 et 3, et ainsi de suite : chaque chiffre une fois.",
+      "Remplis toute la grille pour ouvrir la porte."
+    ]
+  },
+  "payload": {
+    "grid": [
+      "...#3....",
+      "..#.#...#",
+      "......3##",
+      "#...#....",
+      ".##1..##2",
+      "1...#...#",
+      "##...7...",
+      "#...#.#..",
+      "2....#.2."
+    ],
+    "solution": "TXUfJsrijLCmUHUYIcPxirxRbxopx/mSo1l1DjLQ85q9VXwFKND7jpeoR2wDKcDunLhPZxozy+CWvFR2ESjQ/4ikTXEbLNjn94y1RWIeMtbuhrtUeRApw+Q=",
+    "example": true
+  },
+  "hints": [
+    "Commence par les séries de 2 : elles ne peuvent contenir que 1 et 2, et un chiffre donné décide de l’autre.",
+    "Cherche une case où une série courte croise une longue : la courte limite ce qui peut aller."
+  ],
+  "doneTitle": "Sudoku qui ? *Maître du Yakazu.*"
+}
