@@ -5,8 +5,8 @@
 //   "alt": ["…", …],                 // optional descriptions, same order
 //   "reshuffleAfter": 15,            // optional: if he hasn't finished after this many tries, every card
 //                                    // (found pairs too) is reshuffled and a new round starts. 0 or missing = never
-//   "swapOnMiss": true,              // optional: after a wrong pair, those two cards trade places with two other
-//                                    // face-down cards in a visible glide (found pairs never move)
+//   "swapOnMiss": true,              // optional: after a wrong pair, those two cards trade places with each other
+//                                    // in a visible glide (found pairs never move)
 //   "reshuffleCounts": "moves",      // what counts towards it: "moves" (every try) or "wrong" (default: only
 //                                    // tries that don't match)
 //   "prompt": "…"                    // optional line above the cards
@@ -179,10 +179,9 @@ export function render(container, puzzle, api) {
     feedback.info(`${limit} ${countMoves ? 'essais' : 'erreurs'} : les lutins ont tout mélangé ! Manche ${round}, tu vas y arriver.`);
   }
 
-  /** After a wrong pair: each of the two cards trades places with another face-down card, gliding so he can follow. */
+  /** After a wrong pair: the two cards trade places with each other, gliding so he can follow. */
   function swapAway(a, b) {
-    const others = shuffled([...deck.keys()].filter((pos) => pos !== a && pos !== b && !matched.has(deck[pos])));
-    const swaps = [[a, others[0]], [b, others[1]]].filter(([, o]) => o != null);
+    const swaps = [[a, b]];
     swaps.forEach(([x, y]) => { [deck[x], deck[y]] = [deck[y], deck[x]]; });
     save();
     const settle = (positions) => positions.forEach((pos) => {

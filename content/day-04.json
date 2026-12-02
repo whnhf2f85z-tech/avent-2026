@@ -7,7 +7,7 @@
     "title": "Trouve toutes les *paires.*",
     "how": [
       "Retourne deux cartes. Une paire reste face visible.",
-      "Après une paire ratée, ces deux cartes échangent leur place avec deux autres. Suis-les des yeux !",
+      "Après une paire ratée, ces deux cartes échangent leur place. Suis-les des yeux !",
       "Après 20 essais, toutes les cartes sont mélangées, même les paires trouvées.",
       "Les dix paires ouvrent la porte."
     ]
