@@ -29,11 +29,14 @@ export const hintIsPaid = (day, today, rec) => !rec.solved && day === today;
 export const hintSpend = (rec) => rec.hintRappen ?? rec.hintsPaid * CONFIG.hintCostRappen;
 
 /** `cost` lets a cheaper hint exist (e.g. 5 rappen); the default is the house hint price. */
-export function applyHint(rec, day, today, cost = CONFIG.hintCostRappen) {
+// `reveal` false: a repeatable hint offered alongside the written ones ("anytime"); it doesn't move the written
+// hints on, and is counted apart (hintsExtra).
+export function applyHint(rec, day, today, cost = CONFIG.hintCostRappen, reveal = true) {
   const paid = hintIsPaid(day, today, rec);
   return {
     ...rec,
-    hintsRevealed: rec.hintsRevealed + 1,
+    hintsRevealed: rec.hintsRevealed + (reveal ? 1 : 0),
+    hintsExtra: (rec.hintsExtra ?? 0) + (reveal ? 0 : 1),
     hintsPaid: rec.hintsPaid + (paid ? 1 : 0),
     hintRappen: hintSpend(rec) + (paid ? cost : 0),
   };

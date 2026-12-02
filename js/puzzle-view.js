@@ -396,15 +396,16 @@ export function showPuzzle(app, day, ctx) {
     const hints = puzzle.hints ?? [];
     const rec = store.getDay(day);
     const textLeft = rec.hintsRevealed < hints.length;
-    const extras = textLeft ? [] : extraHints.filter((h) => h.available());
+    // Repeatable hints come after the written ones, unless they say "anytime" (offered alongside them).
+    const extras = extraHints.filter((h) => h.available() && (!textLeft || h.anytime));
     if (!hints.length && !extraHints.length) { hintsEl.replaceChildren(); return; }
     const shown = hints.slice(0, rec.hintsRevealed);
     const next = rec.hintsRevealed + 1;
     const paid = hintIsPaid(day, ctx.today(), rec);
     // One button per choice: the next written hint, or each repeatable hint the puzzle offers.
-    const choices = textLeft
-      ? [{ id: 'text', label: hintsCard === true && hintsReveal ? hintsReveal : `Voir l’indice ${next}${hintLabel(hints[rec.hintsRevealed])}` }]
-      : extras.map((h, i) => ({ id: `extra${i}`, label: h.label, hint: h }));
+    const choices = [
+      ...(textLeft ? [{ id: 'text', label: hintsCard === true && hintsReveal ? hintsReveal : `Voir l’indice ${next}${hintLabel(hints[rec.hintsRevealed])}` }] : []),
+      ...extras.map((h, i) => ({ id: `extra${i}`, label: typeof h.label === 'function' ? h.label() : h.label, hint: h }))];
     const buttons = choices.map((c) => {
       const cost = `−${formatChf(c.hint?.cost ?? CONFIG.hintCostRappen)}`;
       const armed = paid && armedHint === c.id && Date.now() < hintArmedUntil;
@@ -412,7 +413,8 @@ export function showPuzzle(app, day, ctx) {
       return el('button', { class: `btn btn--outline${armed ? ' btn--armed' : ''}`, onclick: () => revealHint(paid, c) }, label);
     });
     if (!buttons.length && !shown.length) { hintsEl.replaceChildren(); return; }   // nothing to offer: no empty box
-    const used = rec.hintsRevealed;
+    const revealed = rec.hintsRevealed;                     // written hints shown so far
+    const used = revealed + (rec.hintsExtra ?? 0);          // every hint taken, written or repeatable
     if (hintsCard === 'list') {
       // Every hint listed by name; only the next one has a Reveal button (hints go in order).
       const price = formatChf(CONFIG.hintCostRappen);
@@ -420,9 +422,9 @@ export function showPuzzle(app, day, ctx) {
       const short = price.replace(/^CHF\s*/, '');
       const name = (h, i) => (typeof h === 'string' ? `Indice ${i + 1}` : h.label ?? UNLOCK_LABEL[h.unlock] ?? `Indice ${i + 1}`);
       const rows = hints.map((h, i) => {
-        const shownRow = i < used;
+        const shownRow = i < revealed;
         let btn = null;
-        if (i === used && !done) {
+        if (i === revealed && !done) {
           const armed = paid && armedHint === 'text' && Date.now() < hintArmedUntil;
           btn = el('button', { type: 'button', class: `cd-reveal cd-reveal--small${armed ? ' is-armed' : ''}`, onclick: () => revealHint(paid, { id: 'text' }) },
             !paid ? 'Voir · gratuit' : armed ? `Confirmer · −${short}` : `Voir · −${short}`);
@@ -432,7 +434,7 @@ export function showPuzzle(app, day, ctx) {
           el('span', { class: 'cd-hintrow__text' }, shownRow ? [el('strong', {}, `${name(h, i)}:`), ' ', hintText(h)] : name(h, i)),
           btn);
       });
-      if (!textLeft && !done) {
+      if (!done) {
         extras.forEach((h, i) => {
           const id = `extra${i}`;
           const armed = paid && h.confirm !== false && armedHint === id && Date.now() < hintArmedUntil;
@@ -496,7 +498,7 @@ export function showPuzzle(app, day, ctx) {
     armedHint = null;
     hintsOpen = true;
     const hint = choice.hint ? null : (puzzle.hints ?? [])[store.getDay(day).hintsRevealed];
-    store.setDay(day, applyHint(store.getDay(day), day, ctx.today(), choice.hint?.cost ?? CONFIG.hintCostRappen));
+    store.setDay(day, applyHint(store.getDay(day), day, ctx.today(), choice.hint?.cost ?? CONFIG.hintCostRappen, !choice.hint?.anytime));
     choice.hint?.run();                                   // e.g. reveal a cell
     refresh();
     if (hint?.unlock) unlockListeners.filter((l) => l.name === hint.unlock).forEach((l) => l.fn());

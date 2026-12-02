@@ -1,5 +1,6 @@
 // Photo map guess: "Where was this photo taken?" He drops a pin on a real OpenStreetMap map (streets and names, zoomable);
-// within the radius solves it. Unlimited tries; a miss only says roughly how far (never the exact distance).
+// within the radius solves it. Unlimited tries; a miss only says "not there". How far the last pin was (a rough band,
+// never the exact distance) is a paid hint, once per wrong pin.
 // payload: {
 //   "image": "photo.jpg",
 //   "question": "Where was this taken?",           // optional
@@ -34,8 +35,19 @@ export function render(container, puzzle, api) {
   const feedback = feedbackLine();
   const mapBox = el('div', { class: 'photomap__map' }, el('p', { class: 'cities__loading' }, 'Chargement de la carte…'));
   const checkBtn = el('button', { type: 'button', class: 'btn btn--primary btn--block', disabled: true }, 'Vérifier mon épingle');
-  let pin = api.loadDraft()?.pin ?? null;
+  const draft = api.loadDraft();
+  let pin = draft?.pin ?? null;
+  let lastMiss = draft?.lastMiss ?? null;      // km from the spot of the last wrong pin that was checked
+  let missShown = !!draft?.missShown;          // its distance was already bought
   let solved = api.isSolved();
+  const save = () => api.saveDraft({ pin, lastMiss, missShown });
+  // Paid hint, once per wrong pin: a rough idea of how far that pin was.
+  api.setExtraHint?.({
+    anytime: true,
+    label: 'À quelle distance était ma dernière épingle ?',
+    available: () => !solved && lastMiss != null && !missShown,
+    run: () => { missShown = true; save(); feedback.info(`Ta dernière épingle : ${band(lastMiss)}`); },
+  });
 
   container.append(el('div', { class: 'photomap' },
     p.question ? el('p', { class: 'puzzle__question' }, p.question) : null,
@@ -62,7 +74,7 @@ export function render(container, puzzle, api) {
       marker ??= L.circleMarker(latlng, pinStyle).addTo(map);
       marker.setLatLng(latlng);
       checkBtn.disabled = solved;
-      api.saveDraft({ pin });
+      save();
     };
     if (pin) setPin(L.latLng(pin.lat, pin.lon));
     map.on('click', (e) => { if (!solved) setPin(e.latlng); });
@@ -85,7 +97,9 @@ export function render(container, puzzle, api) {
         api.saveDraft(null);
         setTimeout(() => api.onSolved(), 1500);
       } else {
-        feedback.no(`${band(km)} Réessaie, il n’y a aucune pénalité.`);
+        lastMiss = km; missShown = false; save();
+        feedback.no('Ce n’est pas là. Réessaie, il n’y a aucune pénalité.');
+        api.refreshHints?.();
       }
     });
   }).catch(() => {
