@@ -1043,6 +1043,10 @@ input, select { min-height: 44px; }
 .memory__note.is-low { color: var(--burgundy) !important; font-weight: 500; }
 .memory__bar { display: flex; justify-content: center; margin-top: 10px; }
 .memory-wrap .feedback { text-align: center; }
+/* swapOnMiss: the two cards of a wrong pair glide to their new places, outlined in gold so he can follow them */
+.memory__card { position: relative; transition: transform .7s cubic-bezier(.45, 0, .25, 1), opacity .3s ease; }
+.memory__card.is-moving { z-index: 2; }
+.memory__card.is-moving .memory__back { box-shadow: 0 0 0 2px var(--gold), 0 6px 18px rgba(184, 149, 90, .45); }
 @media (prefers-reduced-motion: no-preference) {
   .memory.is-shuffling .memory__card { animation: shuffle-wiggle .5s ease; }
   @keyframes shuffle-wiggle { 25% { transform: rotate(-4deg) scale(.94); } 75% { transform: rotate(4deg) scale(.94); } }

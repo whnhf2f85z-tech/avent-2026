@@ -5,6 +5,8 @@
 //   "alt": ["…", …],                 // optional descriptions, same order
 //   "reshuffleAfter": 15,            // optional: if he hasn't finished after this many tries, every card
 //                                    // (found pairs too) is reshuffled and a new round starts. 0 or missing = never
+//   "swapOnMiss": true,              // optional: after a wrong pair, those two cards trade places with two other
+//                                    // face-down cards in a visible glide (found pairs never move)
 //   "reshuffleCounts": "moves",      // what counts towards it: "moves" (every try) or "wrong" (default: only
 //                                    // tries that don't match)
 //   "prompt": "…"                    // optional line above the cards
@@ -16,6 +18,8 @@ import { feedbackLine, shuffled } from './common.js';
 
 const FLIP_BACK_MS = 900;
 const PEEK_MS = 1600;
+const FLIP_MS = 480;        // a card turning face down (matches the CSS)
+const SWAP_MS = 700;        // the glide when two cards trade places
 
 export function render(container, puzzle, api) {
   const p = puzzle.payload ?? {};
@@ -23,6 +27,8 @@ export function render(container, puzzle, api) {
   const alts = Array.isArray(p.alt) ? p.alt : [];
   const limit = Number(p.reshuffleAfter) || 0;
   const countMoves = p.reshuffleCounts === 'moves';
+  const swapOnMiss = !!p.swapOnMiss;
+  const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pairs = images.length;
   const feedback = feedbackLine();
 
@@ -56,6 +62,8 @@ export function render(container, puzzle, api) {
   let reshufflePending = false;
   let flipBackTimer = null;
   let peeking = false;
+  let moving = false;     // a wrong pair is turning back and trading places: taps wait
+  let peekQueued = false;
 
   const grid = el('div', { class: `memory memory--${pairs * 2}` });
   const status = el('p', { class: 'memory__status' });
@@ -112,7 +120,7 @@ export function render(container, puzzle, api) {
   }
 
   function flip(pos) {
-    if (done || peeking || reshufflePending || matched.has(deck[pos])) return;
+    if (done || peeking || moving || reshufflePending || matched.has(deck[pos])) return;
     if (open.length === 2) {                   // two wrong cards still showing: turn them back now
       const wasOpen = open.includes(pos);
       closeOpen();
@@ -145,7 +153,10 @@ export function render(container, puzzle, api) {
         flipBackTimer = setTimeout(reshuffle, FLIP_BACK_MS);
         return;
       }
-      if (deck[a] !== deck[b]) flipBackTimer = setTimeout(() => { closeOpen(); draw(); }, FLIP_BACK_MS);
+      if (deck[a] !== deck[b] && swapOnMiss) {
+        moving = true;
+        flipBackTimer = setTimeout(() => { closeOpen(); draw(); setTimeout(() => swapAway(a, b), FLIP_MS); }, FLIP_BACK_MS);
+      } else if (deck[a] !== deck[b]) flipBackTimer = setTimeout(() => { closeOpen(); draw(); }, FLIP_BACK_MS);
       save();
     }
     draw();
@@ -168,13 +179,67 @@ export function render(container, puzzle, api) {
     feedback.info(`${limit} ${countMoves ? 'essais' : 'erreurs'} : les lutins ont tout mélangé ! Manche ${round}, tu vas y arriver.`);
   }
 
-  // Paid hint: a short peek at every card.
-  api.onUnlock?.('peek', () => {
-    if (done) return;
+  /** After a wrong pair: each of the two cards trades places with another face-down card, gliding so he can follow. */
+  function swapAway(a, b) {
+    const others = shuffled([...deck.keys()].filter((pos) => pos !== a && pos !== b && !matched.has(deck[pos])));
+    const swaps = [[a, others[0]], [b, others[1]]].filter(([, o]) => o != null);
+    swaps.forEach(([x, y]) => { [deck[x], deck[y]] = [deck[y], deck[x]]; });
+    save();
+    const settle = (positions) => positions.forEach((pos) => {
+      const card = cards[pos];
+      card.querySelector('img').src = api.asset(images[deck[pos]]);
+      card.style.transition = 'none';
+      card.style.transform = '';
+      card.style.opacity = '';
+      card.classList.remove('is-moving');
+      void card.offsetWidth;
+      card.style.transition = '';
+    });
+    const end = () => {
+      moving = false;
+      draw();
+      if (peekQueued) { peekQueued = false; peek(); }
+    };
+    if (!swaps.length) { end(); return; }
+
+    if (reducedMotion()) {
+      // No gliding: one swap at a time, the two cards glow and fade into each other's place.
+      const step = (i) => {
+        if (i >= swaps.length) { end(); return; }
+        const pair = swaps[i];
+        pair.forEach((pos) => cards[pos].classList.add('is-moving'));
+        setTimeout(() => pair.forEach((pos) => { cards[pos].style.opacity = '0.25'; }), 350);
+        setTimeout(() => { settle(pair); pair.forEach((pos) => cards[pos].classList.add('is-moving')); }, 700);
+        setTimeout(() => { pair.forEach((pos) => cards[pos].classList.remove('is-moving')); step(i + 1); }, 1150);
+      };
+      step(0);
+      return;
+    }
+
+    const boxes = new Map(swaps.flat().map((pos) => [pos, cards[pos].getBoundingClientRect()]));
+    swaps.flat().forEach((pos) => cards[pos].classList.add('is-moving'));
+    void grid.offsetWidth;
+    swaps.forEach(([x, y]) => {
+      const bx = boxes.get(x);
+      const by = boxes.get(y);
+      cards[x].style.transform = `translate(${by.left - bx.left}px, ${by.top - bx.top}px)`;
+      cards[y].style.transform = `translate(${bx.left - by.left}px, ${bx.top - by.top}px)`;
+    });
+    setTimeout(() => { settle(swaps.flat()); end(); }, SWAP_MS + 60);
+  }
+
+  function peek() {
     closeOpen();
     peeking = true;
     draw();
     setTimeout(() => { peeking = false; draw(); }, PEEK_MS);
+  }
+
+  // Paid hint: a short peek at every card (after any glide in progress).
+  api.onUnlock?.('peek', () => {
+    if (done) return;
+    if (moving) { peekQueued = true; return; }
+    peek();
   });
 
   build();
@@ -194,6 +259,7 @@ export function validate(puzzle) {
   if (!Array.isArray(p.images) || p.images.length < 2) errors.push('payload.images needs at least 2 images (one per pair)');
   else if (new Set(p.images).size !== p.images.length) errors.push('the same image is listed twice (each image already makes a pair)');
   if (p.reshuffleAfter != null && !(Number.isInteger(p.reshuffleAfter) && p.reshuffleAfter >= 0)) errors.push('"reshuffleAfter" must be a whole number (0 = never)');
+  if (p.swapOnMiss != null && typeof p.swapOnMiss !== 'boolean') errors.push('"swapOnMiss" must be true or false');
   if (p.reshuffleCounts != null && !['moves', 'wrong'].includes(p.reshuffleCounts)) errors.push('"reshuffleCounts" must be "moves" or "wrong"');
   return errors;
 }

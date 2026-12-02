@@ -7,6 +7,7 @@
     "title": "Trouve toutes les *paires.*",
     "how": [
       "Retourne deux cartes. Une paire reste face visible.",
+      "Après une paire ratée, ces deux cartes échangent leur place avec deux autres. Suis-les des yeux !",
       "Après 20 essais, toutes les cartes sont mélangées, même les paires trouvées.",
       "Les dix paires ouvrent la porte."
     ]
@@ -25,6 +26,7 @@
       "photo-10.jpg"
     ],
     "reshuffleAfter": 20,
+    "swapOnMiss": true,
     "alt": [
       "Deux macareux sur une falaise enneigée",
       "Un parapente au-dessus des Alpes",
