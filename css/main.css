@@ -1312,6 +1312,9 @@ input, select { min-height: 44px; }
 .transfer .btn { margin: 6px 6px 0 0; }
 
 /* "Bestie saw that": the pop-up when he comes back to an unsolved game */
+/* Door 11: the text hides itself when he might be taking a screenshot */
+.hw__reveal.is-veiled > * { visibility: hidden; }
+.hw__reveal.is-veiled { background: var(--paper); }
 .away { width: 460px; max-width: calc(100% - 32px); max-height: calc(100% - 32px); padding: 0; border: 0; border-radius: 22px; overflow: auto;
   background: #FBF6EC; color: #3E4A44; text-align: center; box-shadow: 0 0 0 1px rgba(217, 189, 126, .4), 0 40px 90px rgba(0, 0, 0, .5); }
 .away::backdrop { background: rgba(14, 23, 18, .62); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }

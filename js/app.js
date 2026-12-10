@@ -13,6 +13,7 @@ import { onLongPress, openTransferDialog } from './transfer.js';
 import { animateTotal, showCelebration } from './celebrate.js';
 import { el, toast } from './ui.js';
 import { setupPwa } from './pwa.js';
+import { away as awayBus } from './away-bus.js';
 
 const preview = isPreviewRequest();
 // Playground (config.playground): all doors open; each puzzle acts as its own day. Preview wins if both apply.
@@ -145,6 +146,7 @@ let lastLine = null;
 function welcomeBack() {
   const away = hiddenAt == null ? 0 : Date.now() - hiddenAt;
   hiddenAt = null;
+  if (awayBus.claimed) { awayBus.claimed = false; return; }   // a puzzle shows its own pop-up this time
   const { minAwaySeconds, lines } = CONFIG.awayMessages ?? {};
   const r = route();
   if (!lines?.length || away < minAwaySeconds * 1000 || r.name !== 'day') return;
@@ -197,8 +199,9 @@ function awayTitle(line) {
   return [`${words.slice(0, -2).join(' ')} `, el('em', {}, words.slice(-2).join(' '))];
 }
 
-function showAwayDialog(line, buttonText, awayMs) {
-  watchIndex = (watchIndex + 1) % WATCH.length;
+function showAwayDialog(line, buttonText, awayMs, opts = {}) {
+  const pinned = opts.mood != null ? WATCH.findIndex((x) => x.file.startsWith(opts.mood)) : -1;
+  watchIndex = pinned >= 0 ? pinned : (watchIndex + 1) % WATCH.length;
   const w = WATCH[watchIndex];
   const button = el('button', { type: 'button', class: 'away__btn', onclick: () => dialog.close() }, buttonText);
   const dialog = el('dialog', { class: 'away', role: 'alertdialog', 'aria-labelledby': 'away-line', 'aria-describedby': 'away-fact' },
@@ -206,10 +209,10 @@ function showAwayDialog(line, buttonText, awayMs) {
       el('img', { src: `img/watch/${w.file}`, alt: `Maître Mélengeon, ${w.mood.toLowerCase()}`, style: `object-position:${w.focus}` }),
       el('span', { class: 'away__mood' }, el('i', { 'aria-hidden': 'true' }), w.mood)),
     el('div', { class: 'away__body' },
-      el('p', { class: 'away__eyebrow' }, 'Pendant ton absence'),
+      el('p', { class: 'away__eyebrow' }, opts.eyebrow ?? 'Pendant ton absence'),
       el('h2', { id: 'away-line', class: 'away__line' }, ...awayTitle(line)),
       el('span', { class: 'away__rule', 'aria-hidden': 'true' }),
-      el('p', { id: 'away-fact', class: 'away__fact' }, `Absent ${awayFor(awayMs)} · le chrono s’est arrêté`),
+      el('p', { id: 'away-fact', class: 'away__fact' }, opts.fact ?? `Absent ${awayFor(awayMs)} · le chrono s’est arrêté`),
       button,
       el('p', { class: 'away__sign' }, '— M. M.')));
   dialog.addEventListener('cancel', (e) => e.preventDefault());   // Esc does nothing: only the button closes it
@@ -218,6 +221,8 @@ function showAwayDialog(line, buttonText, awayMs) {
   dialog.showModal();
   button.focus();
 }
+
+awayBus.show = ({ line, button, eyebrow, fact, mood }) => { preloadWatch(); showAwayDialog(line, button, 0, { eyebrow, fact, mood }); };
 
 setupPwa();
 
