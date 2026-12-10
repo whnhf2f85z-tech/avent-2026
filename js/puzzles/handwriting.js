@@ -28,7 +28,11 @@ const BANKS = {
   ru: { chars: 'абвгдеёжзийклмнопрстуфхцчшщъыьэюяАБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ', fonts: ['Arial, Roboto, sans-serif', '"Marck Script", cursive', '"Bad Script", cursive'], show: '"Marck Script", cursive', top: 3, close: 0.4, margin: 0.1, unit: 'lettre',
     // Upright handwritten forms that look like Latin letters: cursive т is written like "m", и like "u", п like "n", д like "g".
     // Also letters often written like their Latin look-alikes (р like p, е like e, в like B, т like T).
-    aliases: { т: ['m', 'T'], и: 'u', п: 'n', д: 'g', р: 'p', е: 'e', в: 'B', с: 'c', о: 'o', а: 'a', у: 'y', х: 'x', к: 'k' }, aliasFonts: ['Arial, Roboto, sans-serif', '"Bad Script", cursive'] },
+    aliases: { т: ['m', 'T'], и: 'u', п: 'n', д: 'g', р: 'p', е: 'e', в: 'B', с: 'c', о: 'o', а: 'a', у: 'y', х: 'x', к: 'k' },
+    // Never accepted when the drawing looks more like the other one: е for в (and back), и for й (й needs its breve).
+    never: { в: 'е', е: 'в', й: 'и' },
+    // Cursive д (written like a looped g) is easily read as з or у: it passes when one of those wins by a little.
+    alike: { д: 'зу' } },
   zh: {
     chars: '的一是不了人我在有他这中大来上国个到说们为子和你地出道也时年得就那要下以生会自着去之过家学对可她里后小么心多天而能好都然没日于起还发成事只作当想看文无开手十用主行方又如前所本见经头面公同三已老从动两长知民样现分将外但身些与高意进把法此实回二理美点月明其种声全工己话儿者向情部正名定女问力机给等几很业最间新什打便位因重被走电四第门相次东政海口使教西再平真听世气信北少关并内加化由却代军产入先山五太水万市眼体别处总才场师书比住员九笑性通目华报立马命张活难神数件安表原车白应路期叫死常提感金何更反合放做系计或司利受光王果亲界及今京务制解各任至清物台象记边共风战干接它许八特觉望直服毛林题建南度统色字请交爱让认算论百吃义科怎元社术结六功指思非流每青管夫连远资队跟带花快条院变联言权往展该领传近留红治决周保达办运武半候七必城父强步完革深区即求品士转量空甚众技轻程告江语英基派满式李息写呢识极令黄德收脸钱党倒未持取设始版双历越史商千片容研像找友孩站广改议形委早房音火际则首单据导影失拿网香似斯专石若兵弟谁校志飞观争究包组造落视济喜离虽坐集编宝谈府拉黑且随格尽剑讲布杀微怕母调局根曾准团段终乐切级克精哪官示冷域您伐',
     fonts: ['"PingFang SC", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif'], top: 5, margin: 0.15, unit: 'caractère',
@@ -110,9 +114,10 @@ const strokesInk = (strokes) => inkFrom((g) => {
 });
 /** Is this drawing recognised as `target`? (case doesn't matter) */
 // A step can be "lenient": true (more forgiving: the letter may rank lower and sit further behind the best match).
-const LENIENT = { top: 4, close: 0.6, margin: 0.15, max: 3.5 };   // between strict and very forgiving
-// `word`: the letters of the whole text. A drawing that clearly looks most like another letter of the same word
-// (e.g. е where в is expected in « привет ») is never accepted for this one.
+const LENIENT = { top: 6, close: 0.45, margin: 0.15, max: 3.5 };   // between strict and very forgiving
+// `word`: the letters of the whole text. A drawing that looks most like another letter of the same word is refused
+// when it is clearly that letter (well behind it). And the pairs in `never` must win outright (е/в, и/й).
+// Handwritten д, у and а look alike, so near misses between letters of a long word like « здравствуйте » pass.
 export async function recognise(strokes, target, lang, lenient = false, word = '') {
   const base = BANKS[lang] ?? BANKS.latin;
   const spec = lenient ? { ...base, ...(typeof lenient === 'object' ? lenient : LENIENT) } : base;   // an object: custom values (tests)
@@ -130,8 +135,26 @@ export async function recognise(strokes, target, lang, lenient = false, word = '
   // Among the closest few (and not far behind the best), or nearly as close as the best match.
   const behind = ranked[pos].s - ranked[0].s;
   const best = ranked[0].ch.toLowerCase();
-  if (best !== target.toLowerCase() && word.toLowerCase().includes(best) && behind > 0.02) return false;
+  const rival = spec.never?.[target.toLowerCase()];
+  if (rival && ranked.findIndex((r) => r.ch.toLowerCase() === rival) < pos) return false;
+  const alike = spec.alike?.[target.toLowerCase()]?.includes(best);
+  if (lenient && alike && behind <= 0.8 && ranked[pos].s <= (spec.max ?? MAX_SCORE)) return true;
+  if (best !== target.toLowerCase() && word.toLowerCase().includes(best) && behind > 0.35) return false;
   return ((rank <= spec.top && behind <= (spec.close ?? Infinity)) || behind <= spec.margin) && ranked[pos].s <= (spec.max ?? MAX_SCORE);
+}
+
+/** Preview only: what a drawing was read as (closest letters, and where the expected one ranked). */
+export async function explain(strokes, target, lang, lenient, word) {
+  const base = BANKS[lang] ?? BANKS.latin;
+  const spec = lenient ? { ...base, ...LENIENT } : base;
+  const drawn = strokesInk(strokes);
+  if (drawn.empty) return 'vide';
+  const ranked = (await bankFor(lang, target + target.toLowerCase() + target.toUpperCase()))
+    .map((b) => ({ ch: b.ch.toLowerCase(), s: compare(drawn, b.g) })).sort((a, b) => a.s - b.s);
+  const top = [];
+  for (const r of ranked) { if (!top.some((t) => t.ch === r.ch)) top.push(r); }
+  const t = top.findIndex((r) => r.ch === target.toLowerCase());
+  return `${top.slice(0, 4).map((r) => `${r.ch} ${r.s.toFixed(2)}`).join(', ')} · attendu ${target.toLowerCase()} : ${t + 1}e (${top[t].s.toFixed(2)}, limite ${spec.top}e / +${spec.close})${word.includes(top[0].ch) && top[0].ch !== target.toLowerCase() ? ' · refusé car ressemble à une autre lettre du mot' : ''}`;
 }
 
 export function render(container, puzzle, api) {
@@ -154,8 +177,14 @@ export function render(container, puzzle, api) {
   const lang = () => steps[s.step]?.language ?? 'latin';
   const unit = () => (BANKS[lang()] ?? BANKS.latin).unit;
   function ensureCells() {
-    if (!Array.isArray(s.cells) || s.cells.length !== chars().length) { s.cells = chars().map(() => []); s.cur = 0; }
+    if (!Array.isArray(s.cells) || s.cells.length !== chars().length) { s.cells = chars().map(() => []); s.cur = 0; s.picked = {}; }
   }
+  // Alphabet hint (a step with "alphabetHint": true): once paid, the printed alphabet shows under the pad and a tap
+  // puts that letter in the highlighted box instead of a drawing. s.picked = { boxIndex: letter }.
+  const picked = (i) => s.picked?.[i] ?? null;
+  const filled = (i) => !!(s.cells?.[i]?.length || picked(i));
+  const unpick = (i) => { if (s.picked) delete s.picked[i]; };
+  const alphabetOn = () => !!s.alphabet && s.alphabet === s.step + 1;
 
   // ---- DOM ----
   const stepLine = el('p', { class: 'hw__step' });
@@ -171,11 +200,19 @@ export function render(container, puzzle, api) {
   const checkBtn = el('button', { type: 'button', class: 'btn btn--primary btn--block' }, 'Vérifier mon écriture');
   const againBtn = el('button', { type: 'button', class: 'btn btn--outline hw__again' });
   const mainBtn = el('button', { type: 'button', class: 'btn btn--primary btn--block' });
+  const alphaKeys = el('div', { class: 'hw__alphakeys', role: 'group', 'aria-label': 'Alphabet russe' },
+    ...[...'абвгдеёжзийклмнопрстуфхцчшщъыьэюя'].map((ch) => el('button', { type: 'button', class: 'hw__alphakey', lang: 'ru', onclick: () => pickLetter(ch) }, ch)));
+  const debugLine = el('p', { class: 'small hw__debug', hidden: true, style: 'font-family:monospace;font-size:11px;white-space:pre-wrap;text-align:left' });
+  const alphaArea = el('div', { class: 'hw__alpha', hidden: true },
+    el('p', { class: 'hw__alphahelp' }, 'Touche une lettre pour la mettre dans la case en surbrillance.'),
+    alphaKeys);
   const writeArea = el('div', { class: 'hw__write' },
     previews,
     padWrap,
     el('div', { class: 'hw__tools' }, prevBtn, undoBtn, clearBtn, nextBtn),
+    alphaArea,
     checkBtn,
+    debugLine,
     el('div', { class: 'hw__againrow' }, againBtn));
   // Keyboard mode: a text box for the phone's Chinese keyboard.
   const typeInput = el('input', { type: 'text', class: 'hw__type', lang: 'zh-CN', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', enterkeyhint: 'done', 'aria-label': 'Tape les caractères ici' });
@@ -212,6 +249,12 @@ export function render(container, puzzle, api) {
   const listenOptions = el('div', { class: 'hw__listenopts' });
   const listenHelp = el('p', { class: 'hw__listenhelp' }, 'Touche 🔊 pour écouter chaque option (une autre voix), autant que tu veux. Puis touche celle que tu as entendue.');
   const listenArea = el('div', { class: 'hw__listen' }, listenStatus, listenHelp, listenOptions);
+  api.setExtraHint?.({
+    anytime: true,
+    label: 'Voir l’alphabet russe (lettres d’imprimerie) et choisir les lettres',
+    available: () => s.phase === 'write' && !!steps[s.step]?.alphabetHint && !alphabetOn(),
+    run: () => { s.alphabet = s.step + 1; save(); draw(); alphaArea.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' }); },
+  });
   container.append(el('div', { class: 'hw' }, stepLine, stage, reveal, writeArea, typeArea, candArea, listenArea, mainBtn, feedback.node));
   const isListen = () => steps[s.step]?.input === 'listen';
   let heard = null;          // the option played this time (never saved: a reload means a new clip)
@@ -460,6 +503,23 @@ export function render(container, puzzle, api) {
     ctx.stroke();
     ctx.setLineDash([]);
     if (s.cells?.[s.cur]) drawStrokes(ctx, s.cells[s.cur], n, n * 0.045);
+    if (picked(s.cur)) drawPicked(ctx, picked(s.cur), n);
+  }
+  function drawPicked(g, ch, n) {
+    g.save();
+    g.fillStyle = '#1F3329';
+    g.font = `500 ${Math.round(n * 0.55)}px Arial, Roboto, sans-serif`;
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(ch, n / 2, n / 2);
+    g.restore();
+  }
+  function pickLetter(ch) {
+    if (s.phase !== 'write' || !alphabetOn()) return;
+    s.cells[s.cur] = [];
+    s.picked = { ...(s.picked ?? {}), [s.cur]: ch };
+    marks[s.cur] = undefined;
+    if (s.cur < s.cells.length - 1) s.cur++;
+    save(); drawPad(); drawPreviews(); updateButtons();
   }
   const pt = (e) => {
     const r = pad.getBoundingClientRect();
@@ -470,6 +530,7 @@ export function render(container, puzzle, api) {
     e.preventDefault();
     pad.setPointerCapture(e.pointerId);
     drawing = [pt(e)];
+    unpick(s.cur);
     s.cells[s.cur].push(drawing);
     marks[s.cur] = undefined;
     drawPad();
@@ -498,23 +559,24 @@ export function render(container, puzzle, api) {
     previews.replaceChildren(...groups.map((g) => el('div', { class: 'hw__word' }, g.map((i) => {
       const c = el('canvas', { width: 80, height: 80 });
       drawStrokes(c.getContext('2d'), s.cells[i], 80, 4.5);
+      if (picked(i)) drawPicked(c.getContext('2d'), picked(i), 80);
       return el('button', {
         type: 'button', class: `hw__cell${i === s.cur ? ' is-current' : ''}${marks[i] === true ? ' is-ok' : marks[i] === false ? ' is-bad' : ''}`,
-        'aria-label': `${unit()} ${i + 1}${s.cells[i].length ? '' : ', vide'}`, onclick: () => { s.cur = i; save(); drawPad(); drawPreviews(); updateButtons(); },
+        'aria-label': `${unit()} ${i + 1}${filled(i) ? '' : ', vide'}`, onclick: () => { s.cur = i; save(); drawPad(); drawPreviews(); updateButtons(); },
       }, c);
     }))));
   }
   function updateButtons() {
-    undoBtn.disabled = !s.cells[s.cur]?.length;
-    clearBtn.disabled = !s.cells[s.cur]?.length;
+    undoBtn.disabled = !filled(s.cur);
+    clearBtn.disabled = !filled(s.cur);
     prevBtn.disabled = s.cur === 0;
     nextBtn.disabled = s.cur >= s.cells.length - 1;
-    checkBtn.disabled = !s.cells.every((c) => c.length);
+    checkBtn.disabled = !s.cells.every((c, i) => filled(i));
     const paid = api.hintIsPaid?.() ?? false;
     againBtn.textContent = `Revoir (${againFor} s) · ${paid ? `−${formatChf(againCost)}` : 'gratuit'}`;
   }
-  undoBtn.addEventListener('click', () => { s.cells[s.cur].pop(); marks[s.cur] = undefined; save(); drawPad(); drawPreviews(); updateButtons(); });
-  clearBtn.addEventListener('click', () => { s.cells[s.cur] = []; marks[s.cur] = undefined; save(); drawPad(); drawPreviews(); updateButtons(); });
+  undoBtn.addEventListener('click', () => { if (picked(s.cur)) unpick(s.cur); else s.cells[s.cur].pop(); marks[s.cur] = undefined; save(); drawPad(); drawPreviews(); updateButtons(); });
+  clearBtn.addEventListener('click', () => { s.cells[s.cur] = []; unpick(s.cur); marks[s.cur] = undefined; save(); drawPad(); drawPreviews(); updateButtons(); });
   prevBtn.addEventListener('click', () => { if (s.cur > 0) { s.cur--; save(); drawPad(); drawPreviews(); updateButtons(); } });
   nextBtn.addEventListener('click', () => { if (s.cur < s.cells.length - 1) { s.cur++; save(); drawPad(); drawPreviews(); updateButtons(); } });
 
@@ -563,24 +625,63 @@ export function render(container, puzzle, api) {
     onGuard(true);
     s.phase = 'memorize';
     save();
-    let left = seconds;
-    const count = el('span', { class: 'hw__count' }, left);
-    const ready = el('button', { type: 'button', class: 'btn btn--outline' }, 'Je suis prêt');
-    reveal.replaceChildren(...[
+    // Hold to read: the text shows only while one finger stays on the round spot (or the mouse button / Space is
+    // held on it), and the countdown only runs meanwhile. A second finger hides it again. With a finger pinned to
+    // the screen, a screenshot needs another hand, and the guard above still watches the other ways.
+    let shownMs = 0;
+    let lastTick = Date.now();
+    let holds = 0;
+    const count = el('span', { class: 'hw__count' }, seconds);
+    const ready = el('button', { type: 'button', class: 'btn btn--outline' }, 'Je suis prête');
+    const HOLD = 'Garde ton doigt ici';
+    const HOLDING = 'Ne lâche pas…';
+    const holdLabel = el('span', { class: 'hw__hold-label' }, 'Garde ton doigt ici');
+    const hold = el('button', { type: 'button', class: 'hw__hold', 'aria-label': 'Garde ton doigt ici' },
+      el('span', { class: 'hw__hold-dot', 'aria-hidden': 'true' }), holdLabel);
+    const box = el('div', { class: 'hw__window' },
+      el('div', { class: 'hw__secret', 'aria-hidden': 'true' }, ...[
+        el('p', { class: `hw__text hw__text--${lang()}`, lang: lang(), style: (BANKS[lang()] ?? {}).show ? `font-family:${BANKS[lang()].show}` : null }, secret().text),
+        secret().reading ? el('p', { class: 'hw__reading' }, secret().reading) : null].filter(Boolean)),
+      el('p', { class: 'hw__covered' }, 'Caché tant que ton doigt n’est pas sur le rond'));
+    reveal.replaceChildren(
+      el('p', { class: 'hw__nosnap' }, 'Capture d’écran ', el('em', {}, 'strictement interdite.'), ' Maître Mélengeon surveille, et il prend des notes.'),
       el('p', { class: 'hw__eyebrow' }, 'Retiens ceci'),
-      el('p', { class: `hw__text hw__text--${lang()}`, lang: lang(), style: (BANKS[lang()] ?? {}).show ? `font-family:${BANKS[lang()].show}` : null }, secret().text),
-      secret().reading ? el('p', { class: 'hw__reading' }, secret().reading) : null,
-      el('p', { class: 'hw__timer' }, 'Caché dans ', count, ' s'),
-      ready].filter(Boolean));   // a step without a reading would otherwise print "null"
-    const finish = () => { clearInterval(timer); onGuard(false); s.phase = 'write'; save(); after?.(); draw(); };
+      box,
+      hold,
+      el('p', { class: 'hw__timer' }, 'Caché dans ', count, ' s de lecture'),
+      ready);
+    const onHold = new Set();          // fingers / mouse on the round spot
+    const elsewhere = new Set();       // any other finger on the screen
+    const off = new AbortController();
+    const setHeld = () => {
+      const held = (onHold.size > 0 || holds > 0) && elsewhere.size === 0 && !veiled;
+      reveal.classList.toggle('is-held', held);
+      box.querySelector('.hw__secret').setAttribute('aria-hidden', String(!held));
+      holdLabel.textContent = held ? HOLDING : HOLD;
+      return held;
+    };
+    const opts = { capture: true, passive: true, signal: off.signal };
+    window.addEventListener('pointerdown', (e) => { (hold.contains(e.target) ? onHold : elsewhere).add(e.pointerId); setHeld(); }, opts);
+    for (const name of ['pointerup', 'pointercancel']) {
+      window.addEventListener(name, (e) => { onHold.delete(e.pointerId); elsewhere.delete(e.pointerId); setHeld(); }, opts);
+    }
+    hold.addEventListener('keydown', (e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); holds = 1; setHeld(); } });
+    hold.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') { holds = 0; setHeld(); } });
+    hold.addEventListener('blur', () => { holds = 0; setHeld(); });
+    hold.addEventListener('contextmenu', (e) => e.preventDefault());
+    const finish = () => { clearInterval(timer); off.abort(); onGuard(false); s.phase = 'write'; save(); after?.(); draw(); };
     ready.addEventListener('click', finish);
     timer = setInterval(() => {
-      if (!container.isConnected) { clearInterval(timer); onGuard(false); return; }
-      if (veiled) return;                                  // paused while the text is hidden
-      left--;
+      if (!container.isConnected) { clearInterval(timer); off.abort(); onGuard(false); return; }
+      const now = Date.now();
+      const step = Math.min(1000, now - lastTick);
+      lastTick = now;
+      if (!setHeld()) return;                              // the countdown only runs while the text is visible
+      shownMs += step;
+      const left = Math.max(0, seconds - Math.floor(shownMs / 1000));
       count.textContent = left;
       if (left <= 0) finish();
-    }, 1000);
+    }, 200);
     draw();
   }
   const showAgain = () => {
@@ -594,12 +695,19 @@ export function render(container, puzzle, api) {
 
   // ---- Checking ----
   checkBtn.addEventListener('click', () => {
-    if (s.phase !== 'write' || !s.cells.every((c) => c.length)) return;
+    if (s.phase !== 'write' || !s.cells.every((c, i) => filled(i))) return;
     checkBtn.disabled = true;
     feedback.info('Lecture de ton écriture…');
     setTimeout(async () => {                                 // let the message paint before the work
-      marks = await Promise.all(chars().map((ch, i) => recognise(s.cells[i], ch, lang(), !!steps[s.step]?.lenient, chars().join(''))));
+      marks = await Promise.all(chars().map((ch, i) => (picked(i) ? picked(i) === ch.toLowerCase()
+        : recognise(s.cells[i], ch, lang(), !!steps[s.step]?.lenient, chars().join('')))));
       const bad = marks.filter((m) => !m).length;
+      if (bad && /[?&]preview=/.test(location.search)) {
+        const why = await Promise.all(chars().map((ch, i) => (marks[i] || picked(i) ? null
+          : explain(s.cells[i], ch, lang(), !!steps[s.step]?.lenient, chars().join('').toLowerCase()).then((t) => `case ${i + 1} : ${t}`))));
+        debugLine.textContent = `Aperçu · lu comme → ${why.filter(Boolean).join(' | ')}`;
+        debugLine.hidden = false;
+      } else debugLine.hidden = true;
       drawPreviews();
       updateButtons();
       if (bad) {
@@ -613,6 +721,7 @@ export function render(container, puzzle, api) {
   function stepDone() {
     s.step++;
     s.cells = null;
+    s.picked = {};
     s.typed = '';
     typeInput.value = '';
     marks = [];
@@ -667,6 +776,8 @@ export function render(container, puzzle, api) {
     }
     reveal.hidden = s.phase !== 'memorize';
     writeArea.hidden = s.phase !== 'write' || isKeyboard() || isCandidates();
+    alphaArea.hidden = !alphabetOn();
+    api.refreshHints?.();
     typeArea.hidden = s.phase !== 'write' || !isKeyboard();
     candArea.hidden = s.phase !== 'write' || !isCandidates();
     listenArea.hidden = !isListen() || !(s.phase === 'listening' || s.phase === 'choose');

@@ -1,12 +1,12 @@
 {
   "type": "handwriting",
   "title": "Bonjour, *bonjour*",
-  "intro": "Un seul mot, en deux langues et trois étapes : bonjour. Écris-le de mémoire en russe, puis en mandarin, et pour finir : écoute bien.",
+  "intro": "Deux façons de dire bonjour, en deux langues et trois étapes. Écris-les de mémoire en russe, puis en mandarin, et pour finir : écoute bien.",
   "card": {
     "eyebrow": "Mémoire et écriture · trois étapes",
     "title": "Retiens-le, puis *écris-le.*",
     "how": [
-      "Un mot s’affiche pendant 30 secondes. Retiens-le.",
+      "Garde un doigt sur le rond doré pour voir le mot pendant 30 secondes. Retiens-le.",
       "Écris-le de mémoire : d’abord en russe, puis en mandarin.",
       "Enfin, choisis ce que tu entends. Les trois étapes ouvrent la porte."
     ]
@@ -16,7 +16,8 @@
       {
         "title": "Russe",
         "language": "ru",
-        "lenient": true
+        "lenient": true,
+        "alphabetHint": true
       },
       {
         "title": "Mandarin",
@@ -29,16 +30,16 @@
         "input": "listen",
         "options": [
           {
+            "text": "早上好",
+            "reading": "zǎoshang hǎo",
+            "meaning": "bonjour (le matin)",
+            "audio": "clip-5.m4a"
+          },
+          {
             "text": "你好",
             "reading": "nǐ hǎo",
             "meaning": "bonjour",
             "audio": "clip-3.m4a"
-          },
-          {
-            "text": "你好吗",
-            "reading": "nǐ hǎo ma",
-            "meaning": "comment ça va ?",
-            "audio": "clip-5.m4a"
           },
           {
             "text": "晚上好",
@@ -69,9 +70,9 @@
   "answer": {
     "salt": "caf79fc482f9fd4d",
     "steps": [
-      "H2VXNsKwgO7l/MS0nS41bCan5rLI1v7GpVkqEWSA+o6+RTMBM5KngMXgWWRRbcL+jswufg==",
-      "H2VXNsKwgO7lyObF+FswnrhVIQYrkLuKsB5xG3iC8YCmBi8ANcb4r7qx",
-      "H2VAP9O00fb9V3mBoF5oGSlVaUE5m6eKsxF/W2Da/I6oRafO+gFnSQJc7CcHPN6zwfkXLlg6n7CW/kc3y5cnKBwNhrbHJti29IPuSzkTfNK5g/IBJhb3IhoULLRvFH+fq9LtVzcRLNmT7ZnpX7bdvhxnEeEQdkErwvLP+F5gEDiF5d6u"
+      "H2VXNsKwgO7l/My1qS8NbCSn4bLLJVA0Ze3IpbQ/H3wxRW9RKIGjkI6iHCcHPNe4xvYFcB5infE0cx9wDyKfrcj0DDFAX7/p",
+      "H2VXNsKwgO7lyszM+UYHWTHKcU9ohreFs1UlEi/U89noC29RO4ixm8X2IFhA",
+      "H2VAP9O00fb9V3mBoF5oGSlVaUE5m6eKsxF/W2Da/I6oRaXqwAB6fgJpxicHPN6zwfkXLls6n7CW/kc3yIgwJAMGQSlYd43h6Yi2EHNTeZ32m7HLupb6FDXesRc+QSiCoIqwHXcQY5aLrl1S1LrVlhFyDuEQdkErwvLP+F9gEDiF5d6u"
     ]
   }
 }

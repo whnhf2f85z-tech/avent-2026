@@ -3214,3 +3214,32 @@ html.has-story, html.has-story body { overflow: hidden; }
 .astro3d__orefce--r { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); }
 .astro3d__orefce--t { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); filter: brightness(1.15); }
 .astro3d__orefce--d { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); filter: brightness(.8); }
+/* Door 11, hold to read: the text shows only while a finger stays on the round spot */
+.hw__reveal { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.hw__nosnap { max-width: 34em; margin: 0 auto 16px; font-size: .82rem; line-height: 1.45; color: rgba(250, 247, 240, .78); }
+.hw__nosnap em { font-family: var(--serif); font-size: 1.12em; color: #F3DFAE; }
+.hw__window { position: relative; display: grid; place-items: center; width: 100%; min-height: 128px; margin: 0 0 14px; }
+.hw__window > * { grid-area: 1 / 1; }
+.hw__secret { visibility: hidden; }
+.hw__covered { margin: 0; padding: 18px 22px; border: 1px dashed rgba(243, 223, 174, .4); border-radius: 12px; font-size: .88rem; font-style: italic; color: rgba(250, 247, 240, .7); }
+.hw__reveal.is-held .hw__secret { visibility: visible; }
+.hw__reveal.is-held .hw__covered { visibility: hidden; }
+.hw__hold { display: inline-flex; flex-direction: column; align-items: center; gap: 8px; margin: 0 0 4px; padding: 0; border: 0; background: none; color: rgba(250, 247, 240, .85);
+  font: 500 .8rem var(--sans); letter-spacing: .04em; cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent; }
+.hw__hold-dot { position: relative; width: 72px; height: 72px; border-radius: 50%; border: 1.5px solid #C9A04E;
+  background: radial-gradient(circle, rgba(243, 223, 174, .28) 0 30%, rgba(243, 223, 174, .06) 31% 100%); transition: transform .2s ease, background .2s ease; }
+.hw__hold-dot::after { content: ''; position: absolute; inset: 24px; border-radius: 50%; background: #E2C070; }
+.hw__hold:focus-visible .hw__hold-dot { outline: 2px solid #F3DFAE; outline-offset: 4px; }
+.hw__reveal.is-held .hw__hold-dot { transform: scale(.92); background: radial-gradient(circle, rgba(243, 223, 174, .5) 0 30%, rgba(243, 223, 174, .16) 31% 100%); }
+@media (prefers-reduced-motion: no-preference) {
+  .hw__reveal:not(.is-held) .hw__hold-dot { animation: hw-hold-pulse 1.8s ease-in-out infinite; }
+  @keyframes hw-hold-pulse { 50% { box-shadow: 0 0 0 10px rgba(201, 160, 78, .14); } }
+}
+/* Door 11 alphabet hint: the printed Russian alphabet, tap a letter to fill the highlighted box */
+.hw__alpha { margin: 14px auto 6px; max-width: 520px; text-align: center; }
+.hw__alphahelp { margin: 0 0 8px; font-size: .85rem; color: var(--ink-soft, #5b6660); }
+.hw__alphakeys { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 6px; }
+.hw__alphakey { min-height: 42px; padding: 0; border: 1px solid rgba(184, 146, 74, .5); border-radius: 8px; background: #FFFDF8; color: #1F3329;
+  font: 500 1.25rem Arial, Roboto, sans-serif; cursor: pointer; }
+.hw__alphakey:active { background: #F3E6C8; }
+.hw__alphakey:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
