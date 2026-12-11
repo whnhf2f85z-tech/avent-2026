@@ -653,8 +653,9 @@ export function render(container, puzzle, api) {
     const onHold = new Set();          // fingers / mouse on the round spot
     const elsewhere = new Set();       // any other finger on the screen
     const off = new AbortController();
+    const touchHold = new Set();       // touches on the spot, tracked apart: Android Chrome may cancel the pointer of a long press
     const setHeld = () => {
-      const held = (onHold.size > 0 || holds > 0) && elsewhere.size === 0 && !veiled;
+      const held = (onHold.size > 0 || touchHold.size > 0 || holds > 0) && elsewhere.size === 0 && !veiled;
       reveal.classList.toggle('is-held', held);
       box.querySelector('.hw__secret').setAttribute('aria-hidden', String(!held));
       holdLabel.textContent = held ? HOLDING : HOLD;
@@ -669,6 +670,12 @@ export function render(container, puzzle, api) {
     hold.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') { holds = 0; setHeld(); } });
     hold.addEventListener('blur', () => { holds = 0; setHeld(); });
     hold.addEventListener('contextmenu', (e) => e.preventDefault());
+    // A long press on Android starts the browser's own long-press gesture, which cancels the pointer after a second or
+    // so (the text then vanished under a still finger). Taking over the touch stops that gesture.
+    hold.addEventListener('touchstart', (e) => { e.preventDefault(); for (const t of e.changedTouches) touchHold.add(t.identifier); setHeld(); }, { passive: false, signal: off.signal });
+    for (const name of ['touchend', 'touchcancel']) {
+      window.addEventListener(name, (e) => { for (const t of e.changedTouches) touchHold.delete(t.identifier); setHeld(); }, opts);
+    }
     const finish = () => { clearInterval(timer); off.abort(); onGuard(false); s.phase = 'write'; save(); after?.(); draw(); };
     ready.addEventListener('click', finish);
     timer = setInterval(() => {
