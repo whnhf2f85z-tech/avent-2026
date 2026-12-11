@@ -168,7 +168,10 @@ export function render(container, puzzle, api) {
   const draft = api.loadDraft();
   let s = draft && Number.isInteger(draft.step) ? draft : { step: 0, cells: null, cur: 0, shown: false, phase: 'intro' };
   if (api.isSolved() && !draft) s = { step: steps.length, phase: 'done' };
-  if (s.phase === 'memorize') s.phase = 'write';            // reloading while the text was shown: it was seen
+  // Reopening while the text was up (app closed, phone locked): carry on with the seconds of looking that were left.
+  // The text still only shows under a finger, so this gives no free look.
+  const resumeMs = s.phase === 'memorize' ? Math.max(0, s.leftMs ?? showFor * 1000) : 0;
+  if (s.phase === 'memorize') s.phase = resumeMs >= 1000 ? 'intro' : 'write';
   let marks = [];                                           // per cell: true / false after a check
   let timer = null;
   const save = () => api.saveDraft(s.phase === 'done' ? null : s);
@@ -624,6 +627,7 @@ export function render(container, puzzle, api) {
     clearInterval(timer);
     onGuard(true);
     s.phase = 'memorize';
+    s.leftMs = seconds * 1000;
     save();
     // Hold to read: the text shows only while one finger stays on the round spot (or the mouse button / Space is
     // held on it), and the countdown only runs meanwhile. A second finger hides it again. With a finger pinned to
@@ -687,6 +691,7 @@ export function render(container, puzzle, api) {
       shownMs += step;
       const left = Math.max(0, seconds - Math.floor(shownMs / 1000));
       count.textContent = left;
+      if (s.leftMs - (seconds * 1000 - shownMs) >= 1000) { s.leftMs = seconds * 1000 - shownMs; save(); }
       if (left <= 0) finish();
     }, 200);
     draw();
@@ -809,6 +814,7 @@ export function render(container, puzzle, api) {
   new ResizeObserver(() => { if (s.phase === 'write' && isCandidates()) fitCPad(); }).observe(cPadWrap);
   api.refreshHints?.();
   draw();
+  if (resumeMs >= 1000) showText(Math.ceil(resumeMs / 1000));
   if (api.isSolved() && s.phase === 'done') feedback.info('Déjà résolue. Tu peux réécrire pour le plaisir.');
 }
 
